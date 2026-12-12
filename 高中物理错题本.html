@@ -1,0 +1,1913 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>高中物理错题本 · 自动归纳题型</title>
+<style>
+/* SECTION: base */
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#f4f6fb; --card:#ffffff; --ink:#1c2333; --sub:#6b7488;
+  --brand:#3b5bfd; --brand-soft:#e8edff; --line:#e4e8f2;
+  --ok:#0ca678; --ok-soft:#e2f7ef; --warn:#e8590c; --warn-soft:#fff0e5;
+  --danger:#e03131; --radius:14px;
+}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.6;font-size:15px}
+.wrap{max-width:960px;margin:0 auto;padding:16px 14px 90px}
+h1,h2,h3{margin:0;line-height:1.35}
+button{font-family:inherit;cursor:pointer}
+input,select,textarea{font-family:inherit;font-size:16px;color:var(--ink)}
+/* SECTION: header */
+.hero{background:linear-gradient(135deg,#2b3fd6,#3b5bfd 55%,#5f7bff);border-radius:var(--radius);color:#fff;padding:22px 20px;margin-bottom:14px}
+.hero h1{font-size:22px;font-weight:700}
+.hero p{margin:6px 0 0;font-size:13px;opacity:.85}
+.hero-stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.hs{background:rgba(255,255,255,.14);border-radius:10px;padding:8px 14px;min-width:88px;flex:1 1 88px}
+.hs b{display:block;font-size:20px}
+.hs span{font-size:12px;opacity:.85}
+/* SECTION: tabs */
+.tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.tab{flex:1 1 100px;min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:12px;font-size:15px;font-weight:600;color:var(--sub);padding:10px 8px}
+.tab.active{background:var(--brand);border-color:var(--brand);color:#fff}
+/* SECTION: card & form */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:14px}
+.card h2{font-size:17px;margin-bottom:12px}
+.field{margin-bottom:14px;min-width:0}
+.field label{display:block;font-size:13px;font-weight:600;color:var(--sub);margin-bottom:6px}
+.field textarea,.field input[type=text],.field select{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fbfcff;outline:none}
+.field textarea{min-height:96px;resize:vertical}
+.field textarea:focus,.field input:focus,.field select:focus{border-color:var(--brand)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:560px){.row2{grid-template-columns:1fr}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:10px 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:15px;font-weight:600;color:var(--ink)}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.small{min-height:36px;padding:6px 12px;font-size:13px;border-radius:8px}
+.btn.ghost-danger{color:var(--danger);border-color:#f3caca}
+.btn:active{transform:scale(.98)}
+.form-actions{display:flex;gap:10px;flex-wrap:wrap}
+/* SECTION: classify panel */
+.classify{border:1px dashed #b9c6ff;background:var(--brand-soft);border-radius:12px;padding:12px 14px;margin-bottom:14px}
+.classify .cap{font-size:12px;font-weight:700;color:var(--brand);letter-spacing:.5px;margin-bottom:6px}
+.classify .main-type{font-size:16px;font-weight:700}
+.classify .hint{font-size:12px;color:var(--sub);margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font-size:12px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--sub)}
+.chip.hit{border-color:var(--brand);color:var(--brand);background:#fff}
+.badge{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:2px 10px;line-height:1.6}
+.badge.chapter{background:var(--brand-soft);color:var(--brand)}
+.badge.type{background:#f0e9ff;color:#7048e8}
+.badge.auto{background:var(--ok-soft);color:var(--ok)}
+.badge.manual{background:var(--warn-soft);color:var(--warn)}
+.badge.master{background:var(--ok-soft);color:var(--ok)}
+.badge.todo{background:var(--warn-soft);color:var(--warn)}
+.badge.sample{background:#f1f3f5;color:#868e96}
+/* SECTION: filters */
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:12px}
+.filters select,.filters input{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 10px;background:#fbfcff;min-height:44px}
+.list-meta{font-size:13px;color:var(--sub);margin-bottom:10px}
+.list-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.list-head h2{margin:0}
+.bulk-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.bulk-count{font-size:13px;color:var(--sub)}
+.bulk-check{width:22px;height:22px;flex:none;margin:0 10px 6px 0;accent-color:var(--brand)}
+.entry.bulk-on .ops{display:none}
+/* SECTION: entry card */
+.entry{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:12px}
+.entry .q{font-size:15px;font-weight:600;white-space:pre-wrap;word-break:break-word;margin:8px 0}
+.entry .badges{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.entry .meta{font-size:12px;color:var(--sub);margin-top:6px}
+.entry details{margin-top:8px;border-top:1px dashed var(--line);padding-top:8px}
+.entry summary{cursor:pointer;font-size:13px;color:var(--brand);font-weight:600;min-height:32px;display:flex;align-items:center}
+.detail-block{margin-top:8px}
+.detail-block .dt{font-size:12px;font-weight:700;color:var(--sub)}
+.detail-block .dd{font-size:14px;white-space:pre-wrap;word-break:break-word;background:#fbfcff;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-top:4px}
+.entry .ops{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.empty{text-align:center;color:var(--sub);padding:36px 12px;font-size:14px}
+/* SECTION: stats */
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.stat-box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.stat-box b{font-size:24px;display:block;color:var(--brand)}
+.stat-box span{font-size:12px;color:var(--sub)}
+.bar-row{margin-bottom:10px}
+.bar-row .bl{display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;gap:8px}
+.bar-row .bl .n{font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar-row .bl .c{color:var(--sub);flex:none}
+.bar-track{height:10px;background:#eef1f8;border-radius:999px;overflow:hidden}
+.bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#3b5bfd,#7c93ff);width:0}
+.bar-fill.weak{background:linear-gradient(90deg,#e8590c,#ffa94d)}
+.advice{background:var(--warn-soft);border:1px solid #ffd8bf;border-radius:12px;padding:12px 14px;font-size:14px}
+.advice b{color:var(--warn)}
+.advice ul{margin:6px 0 0;padding-left:20px}
+.data-ops{display:flex;gap:10px;flex-wrap:wrap}
+.note{font-size:12px;color:var(--sub);margin-top:10px}
+/* SECTION: photo */
+.photo-ops{display:flex;gap:10px;flex-wrap:wrap}
+label.btn{cursor:pointer}
+.file-hidden{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.photo-preview{display:block;max-width:100%;max-height:280px;border-radius:10px;border:1px solid var(--line);margin-top:10px}
+.ocr-opt{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:var(--sub);margin-top:10px;cursor:pointer}
+.ocr-opt input{width:18px;height:18px;flex:none;margin-top:2px}
+.ocr-status{margin-top:10px;font-size:13px;color:var(--brand);background:var(--brand-soft);border-radius:10px;padding:8px 12px}
+.ocr-status.err{color:var(--danger);background:#ffe9e9}
+.entry-photo,.redo-photo{display:block;max-width:100%;max-height:320px;border-radius:8px;border:1px solid var(--line);margin-top:8px}
+/* SECTION: redo */
+.redo-q{font-size:16px;font-weight:600;white-space:pre-wrap;word-break:break-word;background:#fbfcff;border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0 14px}
+.redo-answer{border-top:1px dashed var(--line);margin-top:14px;padding-top:12px}
+.redo-judge{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.redo-judge .btn{flex:1 1 180px}
+.redo-foot{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+/* SECTION: crop */
+.crop-modal{position:fixed;inset:0;background:#10131c;z-index:50;display:flex;flex-direction:column;padding:10px;gap:10px}
+.crop-head{color:#cfd6ea;font-size:13px;text-align:center;flex:none}
+.crop-stage{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;touch-action:none;overflow:hidden}
+.crop-stage img{max-width:100%;max-height:100%;display:block;user-select:none;-webkit-user-drag:none}
+.crop-box{position:absolute;border:2px solid #4dabf7;background:rgba(77,171,247,.12);box-shadow:0 0 0 9999px rgba(0,0,0,.45)}
+.crop-handle{position:absolute;width:22px;height:22px;background:#fff;border:2px solid #4dabf7;border-radius:50%}
+.crop-handle[data-h="nw"]{left:-12px;top:-12px}
+.crop-handle[data-h="ne"]{right:-12px;top:-12px}
+.crop-handle[data-h="sw"]{left:-12px;bottom:-12px}
+.crop-handle[data-h="se"]{right:-12px;bottom:-12px}
+.crop-actions{display:flex;gap:10px;flex:none;flex-wrap:wrap}
+.crop-actions .btn{flex:1 1 100px}
+/* SECTION: docx */
+.docx-modal{position:fixed;inset:0;background:rgba(16,19,28,.55);z-index:60;display:flex;align-items:center;justify-content:center;padding:16px}
+.docx-panel{background:var(--card);border-radius:var(--radius);max-width:640px;width:100%;max-height:86vh;display:flex;flex-direction:column;overflow:hidden}
+.docx-head{padding:16px 18px 10px}
+.docx-head h2{font-size:17px}
+.docx-head p{font-size:13px;color:var(--sub);margin:6px 0 0}
+.docx-list{overflow-y:auto;padding:6px 18px;flex:1;min-height:0}
+.docx-item{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;cursor:pointer}
+.docx-item input{width:18px;height:18px;flex:none;margin-top:3px}
+.docx-body{min-width:0;flex:1}
+.docx-snip{font-size:14px;word-break:break-word}
+.docx-meta{font-size:12px;color:var(--brand);margin-top:4px}
+.docx-foot{display:flex;gap:10px;padding:12px 18px;border-top:1px solid var(--line)}
+.docx-foot .btn{flex:1}
+.import-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;font-size:13px;color:var(--sub)}
+/* SECTION: toast & banner */
+#toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:#22293a;color:#fff;padding:10px 20px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;max-width:86vw;text-align:center;z-index:99}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.sample-banner{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#fff9db;border:1px solid #ffe58f;border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:13px}
+.hidden{display:none!important}
+.view{display:none}
+.view.active{display:block}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- SECTION: header -->
+  <header class="hero">
+    <h1>高中物理错题本</h1>
+    <p>录入错题 → 自动识别章节与题型 → 归纳薄弱点。数据保存在本机浏览器中。</p>
+    <div class="hero-stats">
+      <div class="hs"><b id="hsTotal">0</b><span>错题总数</span></div>
+      <div class="hs"><b id="hsTodo">0</b><span>待攻克</span></div>
+      <div class="hs"><b id="hsMaster">0</b><span>已掌握</span></div>
+      <div class="hs"><b id="hsTypes">0</b><span>涉及题型</span></div>
+    </div>
+  </header>
+
+  <!-- SECTION: tabs -->
+  <nav class="tabs">
+    <button class="tab active" data-view="add">录入错题</button>
+    <button class="tab" data-view="list">错题列表</button>
+    <button class="tab" data-view="stats">题型归纳</button>
+    <button class="tab" data-view="redo">错题重做</button>
+  </nav>
+
+  <div class="sample-banner hidden" id="sampleBanner">
+    <span>当前包含 <b id="sampleCount">0</b> 条示例错题，方便你体验功能。</span>
+    <button class="btn small" id="btnClearSample">清除示例数据</button>
+  </div>
+
+  <!-- SECTION: view-add -->
+  <section class="view active" id="view-add">
+    <div class="card">
+      <h2 id="formTitle">录入新错题</h2>
+      <!-- SECTION: import-row -->
+      <div class="import-row">
+        <span>已有错题文档？</span>
+        <label class="btn small" for="fileImportAdd">导入错题（JSON / Word）</label>
+        <input type="file" id="fileImportAdd" accept=".json,application/json,.docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" class="file-hidden">
+      </div>
+      <!-- SECTION: photo-input -->
+      <div class="field">
+        <label>拍照 / 相册识题（拍照后框选题目区域，自动提取文字并归纳题型）</label>
+        <div class="photo-ops">
+          <label class="btn" for="fileCamera">拍照识题</label>
+          <label class="btn" for="fileAlbum">从相册选择</label>
+          <button class="btn small ghost-danger hidden" id="btnRemovePhoto">移除照片</button>
+        </div>
+        <input type="file" id="fileCamera" accept="image/*" capture="environment" class="file-hidden">
+        <input type="file" id="fileAlbum" accept="image/*" class="file-hidden">
+        <label class="ocr-opt"><input type="checkbox" id="chkBest">高精度识别（改用更大的中文模型，效果更好；首次下载更慢，之后本页内无需重新下载）</label>
+        <div class="ocr-status hidden" id="ocrStatus"></div>
+        <img id="photoPreview" class="photo-preview hidden" alt="题目照片预览">
+        <p class="note">首次识别需联网加载识别引擎与中文模型（约数 MB），本页内连续识别无需重新下载。拍摄建议：光线均匀、手机与纸面平行、框选时只圈一道题。印刷体效果最好，手写与复杂公式识别有限，可勾选「高精度识别」提升效果；请核对文字后再保存；照片会压缩后随错题保存在本机。若点击仍无反应，请改用系统自带浏览器（Safari / Chrome）打开本文件，部分应用内置浏览器会限制相机和文件选择。</p>
+      </div>
+      <div class="field">
+        <label for="fQuestion">题目内容（拍照识别自动填入，也可手动粘贴，系统会实时自动归纳题型）</label>
+        <textarea id="fQuestion" placeholder="例如：一质量为 2kg 的物体从倾角 30° 的粗糙斜面顶端由静止下滑，动摩擦因数为 0.2，求物体滑到底端时的速度……"></textarea>
+      </div>
+
+      <div class="classify" id="classifyPanel">
+        <div class="cap">自动题型识别</div>
+        <div class="main-type" id="clsMain">输入题目后自动分析</div>
+        <div class="hint" id="clsHint">基于题干中的物理关键词匹配高中物理常见题型，可随时手动改选。</div>
+        <div class="chips" id="clsChips"></div>
+      </div>
+
+      <div class="row2">
+        <div class="field">
+          <label for="fChapter">所属章节（自动识别，可修改）</label>
+          <select id="fChapter"></select>
+        </div>
+        <div class="field">
+          <label for="fType">题型（自动识别，可修改）</label>
+          <select id="fType"></select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="fWrong">我的错误解答 / 当时的思路（选填）</label>
+        <textarea id="fWrong" style="min-height:64px" placeholder="当时怎么想的、错在哪一步……"></textarea>
+      </div>
+      <div class="field">
+        <label for="fRight">题目解析（选填：思路分析、关键公式、推导步骤、易错提醒；列表中默认隐藏）</label>
+        <textarea id="fRight" style="min-height:64px" placeholder="完整解析：思路分析、关键公式、推导步骤、易错提醒……"></textarea>
+      </div>
+
+      <div class="row2">
+        <div class="field">
+          <label for="fReason">错因归类</label>
+          <select id="fReason">
+            <option>概念不清</option>
+            <option>公式记错 / 用错</option>
+            <option>计算失误</option>
+            <option>审题失误</option>
+            <option>思路方法错误</option>
+            <option>粗心漏条件</option>
+            <option>其他</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="fSource">题目来源（选填）</label>
+          <input type="text" id="fSource" placeholder="如：期中卷 T14 / 五三 P52">
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn primary" id="btnSave">保存错题</button>
+        <button class="btn hidden" id="btnCancelEdit">取消编辑</button>
+      </div>
+      <p class="note">题型识别为本地关键词规则归纳，无需联网；识别不准时手动选择即可，系统会记住你的选择。</p>
+    </div>
+  </section>
+
+  <!-- SECTION: view-list -->
+  <section class="view" id="view-list">
+    <div class="card">
+      <div class="list-head">
+        <h2>错题列表</h2>
+        <button class="btn small" id="btnBulkMode">批量管理</button>
+      </div>
+      <!-- SECTION: bulk-bar -->
+      <div class="bulk-bar hidden" id="bulkBar">
+        <button class="btn small" id="btnBulkAll">全选</button>
+        <span class="bulk-count" id="bulkCount">已选 0 题</span>
+        <button class="btn small ghost-danger" id="btnBulkDel">删除选中</button>
+        <button class="btn small" id="btnBulkExit">退出批量</button>
+      </div>
+      <div class="filters">
+        <select id="fltChapter"><option value="">全部章节</option></select>
+        <select id="fltType"><option value="">全部题型</option></select>
+        <select id="fltStatus">
+          <option value="">全部状态</option>
+          <option value="todo">待攻克</option>
+          <option value="master">已掌握</option>
+        </select>
+        <input type="text" id="fltSearch" placeholder="搜索题干关键词…">
+      </div>
+      <div class="list-meta" id="listMeta"></div>
+      <div id="entryList"></div>
+    </div>
+  </section>
+
+  <!-- SECTION: view-stats -->
+  <section class="view" id="view-stats">
+    <div class="stat-grid">
+      <div class="stat-box"><b id="stTotal">0</b><span>错题总数</span></div>
+      <div class="stat-box"><b id="stRate">0%</b><span>掌握率</span></div>
+      <div class="stat-box"><b id="stWeak">-</b><span>最薄弱题型</span></div>
+    </div>
+    <div class="card">
+      <h2>章节分布</h2>
+      <div id="chartChapter"></div>
+    </div>
+    <div class="card">
+      <h2>题型归纳（按错题数量排序，橙色为未掌握为主的薄弱题型）</h2>
+      <div id="chartType"></div>
+    </div>
+    <div class="card">
+      <h2>错因分析</h2>
+      <div id="chartReason"></div>
+    </div>
+    <div class="card">
+      <h2>复习建议</h2>
+      <div class="advice" id="adviceBox"></div>
+    </div>
+    <div class="card">
+      <h2>数据备份</h2>
+      <div class="data-ops">
+        <button class="btn" id="btnExport">导出错题（JSON）</button>
+        <label class="btn" for="fileImport">导入错题（JSON / Word）</label>
+        <input type="file" id="fileImport" accept=".json,application/json,.docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" class="file-hidden">
+      </div>
+      <!-- SECTION: sync-url -->
+      <div class="field" style="margin-top:14px">
+        <label for="syncUrl">跨设备同步链接（JSON 备份的网址，如网盘直链、GitHub Gist raw 链接）</label>
+        <input type="text" id="syncUrl" placeholder="https://…/物理错题本备份.json">
+      </div>
+      <div class="data-ops">
+        <button class="btn primary" id="btnSyncPull">从链接拉取同步</button>
+      </div>
+      <div class="ocr-status hidden" id="syncStatus"></div>
+      <p class="note">拉取会把链接里的错题合并进本机（按记录去重），链接会自动记住。链接需允许跨域读取（GitHub Gist raw、支持直链的网盘等）。更新数据：在本机导出 JSON 后覆盖该链接对应的文件，其他设备再点拉取。此为「一键拉取 + 手动推送」，非实时自动同步。</p>
+      <p class="note">数据只存在当前浏览器（localStorage）。换设备或清理浏览器缓存前，请先导出备份；导入会与现有数据按记录合并。支持导入本工具导出的 JSON 备份，或 .docx 错题文档（按题号自动切分、自动归纳题型、提取文档插图，文末参考答案（含「1—5 ABCDA」区间式、【1】括号式）自动匹配对应题号；Word 本地解析，公式对象与 LaTeX 源码（\sqrt、\frac 等）自动转为可读文本（如 √(3)、(ΔΦ)/(Δt)、x^2），请核对；极旧浏览器回退在线解析库）。</p>
+    </div>
+  </section>
+
+  <!-- SECTION: view-redo -->
+  <section class="view" id="view-redo">
+    <div class="card">
+      <h2>错题重做</h2>
+      <div class="list-meta" id="redoMeta"></div>
+      <div class="empty hidden" id="redoEmpty">当前没有待攻克的错题，全部掌握了。可以去「错题列表」把想再练的题标记为待攻克。</div>
+      <div id="redoBody" class="hidden">
+        <div class="badges" style="display:flex;flex-wrap:wrap;gap:6px">
+          <span class="badge chapter" id="redoChapter"></span>
+          <span class="badge type" id="redoType"></span>
+          <span class="badge sample hidden" id="redoSample">示例</span>
+        </div>
+        <img id="redoPhoto" class="redo-photo hidden" alt="题目照片">
+        <div class="redo-q" id="redoQuestion"></div>
+        <div class="field">
+          <label for="redoWork">我的重做过程（可写在纸上，这里记录关键思路，切换题目后不保留）</label>
+          <textarea id="redoWork" placeholder="先自己完整做一遍，再点开答案对照……"></textarea>
+        </div>
+        <button class="btn primary" id="btnReveal">做完看答案与解析</button>
+        <div class="redo-answer hidden" id="redoAnswer">
+          <button class="btn small" id="btnHideAnalysis">隐藏解析</button>
+          <div class="detail-block" id="redoWrongBlk">
+            <div class="dt">当时的错误解答</div>
+            <div class="dd" id="redoWrong"></div>
+          </div>
+          <div class="detail-block" id="redoRightBlk">
+            <div class="dt">题目解析</div>
+            <div class="dd" id="redoRight"></div>
+          </div>
+          <div class="detail-block">
+            <div class="dt">错因归类</div>
+            <div class="dd" id="redoReason"></div>
+          </div>
+          <div class="redo-judge">
+            <button class="btn primary" id="btnRedoRight">这次做对了，标记已掌握</button>
+            <button class="btn" id="btnRedoWrong">还没掌握，留在待攻克</button>
+          </div>
+        </div>
+        <div class="redo-foot">
+          <button class="btn" id="btnRedoNext">换一题</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- SECTION: crop-modal -->
+<div id="cropModal" class="crop-modal hidden">
+  <div class="crop-head">拖动选框圈出题目区域，拖四角调整大小；框外区域不参与识别</div>
+  <div class="crop-stage" id="cropStage">
+    <img id="cropImage" alt="待框选的照片">
+    <div id="cropBox" class="crop-box">
+      <div class="crop-handle" data-h="nw"></div>
+      <div class="crop-handle" data-h="ne"></div>
+      <div class="crop-handle" data-h="sw"></div>
+      <div class="crop-handle" data-h="se"></div>
+    </div>
+  </div>
+  <div class="crop-actions">
+    <button class="btn" id="btnCropCancel">取消</button>
+    <button class="btn" id="btnCropFull">识别整张</button>
+    <button class="btn primary" id="btnCropConfirm">识别选中区域</button>
+  </div>
+</div>
+
+<!-- SECTION: docx-modal -->
+<div id="docxModal" class="docx-modal hidden">
+  <div class="docx-panel">
+    <div class="docx-head">
+      <h2>Word 导入预览</h2>
+      <p>共识别 <b id="docxCount">0</b> 道题，已勾选 <b id="docxSelCount">0</b> 道。请核对切分与题型后导入；文档内插图会作为题目原图。<span id="docxAnsInfo"></span></p>
+    </div>
+    <div class="docx-list" id="docxList"></div>
+    <div class="docx-foot">
+      <button class="btn" id="btnDocxCancel">取消</button>
+      <button class="btn primary" id="btnDocxImport">导入选中题目</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<!-- SECTION: templates -->
+<template id="tplEntry">
+  <article class="entry">
+    <div class="badges">
+      <span class="badge chapter" data-f="chapter"></span>
+      <span class="badge type" data-f="type"></span>
+      <span class="badge" data-f="autoFlag"></span>
+      <span class="badge" data-f="status"></span>
+      <span class="badge sample hidden" data-f="sample">示例</span>
+    </div>
+    <div class="q" data-f="question"></div>
+    <div class="meta" data-f="meta"></div>
+    <div class="detail-block" data-blk="photo">
+      <div class="dt">题目原图</div>
+      <img class="entry-photo" data-f="photo" alt="题目照片">
+    </div>
+    <details>
+      <summary>展开错因与解析</summary>
+      <div class="detail-block" data-blk="wrong">
+        <div class="dt">我的错误解答</div>
+        <div class="dd" data-f="wrong"></div>
+      </div>
+      <div class="detail-block" data-blk="right">
+        <div class="dt">题目解析</div>
+        <div class="dd" data-f="right"></div>
+      </div>
+    </details>
+    <div class="ops">
+      <button class="btn small" data-act="master"></button>
+      <button class="btn small" data-act="edit">编辑</button>
+      <button class="btn small ghost-danger" data-act="del">删除</button>
+    </div>
+  </article>
+</template>
+
+<template id="tplBar">
+  <div class="bar-row">
+    <div class="bl"><span class="n" data-f="name"></span><span class="c" data-f="count"></span></div>
+    <div class="bar-track"><div class="bar-fill" data-f="fill"></div></div>
+  </div>
+</template>
+
+<script>
+/* SECTION: taxonomy */
+// 高中物理章节 → 题型 → 关键词（含权重）。关键词规则本地归纳，非 AI 语义模型。
+var TAXONOMY = [
+ {chapter:"力学", types:[
+  {name:"匀变速直线运动", kw:[["匀变速",3],["匀加速",3],["匀减速",3],["自由落体",4],["竖直上抛",4],["刹车",3],["加速度",2],["打点计时器",3],["纸带",3],["v-t",3],["速度时间图像",3],["位移时间",2],["初速度",1],["下落",1]]},
+  {name:"受力分析与共点力平衡", kw:[["受力分析",4],["共点力",4],["平衡",2],["动摩擦因数",3],["摩擦因数",3],["静摩擦",3],["滑动摩擦",2],["绳的拉力",3],["张力",2],["支持力",2],["力的合成",4],["力的分解",4],["斜面",1],["弹簧秤",2],["轻绳",1],["缓慢",1]]},
+  {name:"牛顿运动定律", kw:[["牛顿第二定律",5],["牛顿第三定律",5],["牛顿",2],["超重",4],["失重",3],["连接体",4],["整体法",3],["隔离法",3],["传送带",4],["F=ma",4],["电梯",2],["惯性",2]]},
+  {name:"抛体与曲线运动", kw:[["平抛",5],["斜抛",5],["抛体",4],["曲线运动",3],["运动的合成",4],["小船渡河",5],["渡河",3],["水平抛出",4],["落点",1],["射程",2]]},
+  {name:"圆周运动", kw:[["圆周运动",5],["向心力",4],["向心加速度",4],["角速度",3],["线速度",2],["圆锥摆",5],["最高点",1],["最低点",1],["轻杆",2],["转速",2],["转弯",2],["拱形桥",4],["离心机",2]]},
+  {name:"万有引力与航天", kw:[["万有引力",5],["卫星",4],["同步卫星",5],["轨道",2],["第一宇宙速度",5],["宇宙速度",4],["开普勒",5],["引力常量",3],["环绕",3],["近地",3],["空间站",3],["变轨",4]]},
+  {name:"功和能", kw:[["动能定理",5],["机械能守恒",5],["机械能",3],["重力势能",4],["弹性势能",4],["功率",3],["做功",3],["额定功率",3],["摩擦力做功",3],["功能关系",4],["能量守恒",2],["动能",2]]},
+  {name:"动量与碰撞", kw:[["动量守恒",5],["动量定理",5],["动量",3],["冲量",4],["碰撞",3],["完全非弹性",5],["弹性碰撞",5],["反冲",4],["碰后",2],["子弹打",3],["人船模型",4]]}
+ ]},
+ {chapter:"电磁学", types:[
+  {name:"静电场", kw:[["电场强度",5],["场强",3],["电势差",4],["电势",3],["等势面",4],["库仑",5],["电容器",4],["电容",3],["电场线",4],["点电荷",3],["匀强电场",3],["静电",2],["带电小球",1],["电势能",4]]},
+  {name:"恒定电流与电路", kw:[["电动势",5],["内阻",4],["闭合电路",5],["欧姆定律",4],["滑动变阻器",4],["伏安特性",4],["电流表",3],["电压表",3],["电阻",2],["外电路",3],["路端电压",4],["电功率",2],["短路",2],["串并联",2]]},
+  {name:"磁场对电流与电荷的作用", kw:[["磁感应强度",5],["安培力",5],["洛伦兹力",5],["左手定则",4],["带电粒子",2],["质谱仪",5],["回旋加速器",5],["速度选择器",5],["匀强磁场",3],["磁场中",2],["磁感线",2],["霍尔",4],["右手定则",2]]},
+  {name:"电磁感应", kw:[["电磁感应",5],["磁通量",5],["感应电动势",5],["感应电流",4],["楞次定律",5],["法拉第",4],["切割磁感线",5],["导轨",3],["导体棒",3],["自感",4],["涡流",3],["磁通",2]]},
+  {name:"交变电流", kw:[["交变电流",5],["交流电",4],["变压器",5],["有效值",4],["峰值",3],["匝数",4],["远距离输电",5],["输电线",3],["瞬时值",3],["正弦交流",4],["升压",3],["降压",3]]}
+ ]},
+ {chapter:"热学", types:[
+  {name:"分子动理论与内能", kw:[["布朗运动",5],["分子",2],["阿伏加德罗",5],["扩散",3],["分子力",4],["内能",3],["温度",1],["热运动",4]]},
+  {name:"气体实验定律", kw:[["理想气体",5],["等温",4],["等压",4],["等容",4],["玻意耳",5],["查理定律",5],["盖-吕萨克",5],["气体状态",4],["压强",1],["气缸",3],["活塞",3],["封闭气体",4],["水银柱",3]]},
+  {name:"热力学定律", kw:[["热力学第一定律",5],["热力学第二定律",5],["热力学",3],["吸热",3],["放热",3],["绝热",4],["熵",4],["热量",2],["永动机",4]]}
+ ]},
+ {chapter:"振动与波", types:[
+  {name:"简谐运动", kw:[["简谐",5],["单摆",5],["弹簧振子",5],["回复力",4],["振幅",4],["振动图像",4],["周期",1],["摆长",3],["受迫振动",4],["共振",4]]},
+  {name:"机械波", kw:[["机械波",5],["波长",4],["波速",4],["波形图",5],["横波",4],["纵波",3],["波的干涉",5],["衍射",3],["多普勒",5],["质点振动",3],["传播方向",3],["波源",3]]}
+ ]},
+ {chapter:"光学", types:[
+  {name:"几何光学", kw:[["折射率",5],["折射",3],["全反射",5],["临界角",5],["凸透镜",4],["凹透镜",4],["成像",3],["光路",3],["三棱镜",3],["入射角",3],["反射角",3],["光纤",3]]},
+  {name:"光的波动性", kw:[["双缝干涉",5],["干涉条纹",5],["薄膜干涉",5],["偏振",5],["光栅",4],["单缝衍射",5],["条纹间距",4],["相干光",4]]}
+ ]},
+ {chapter:"近代物理", types:[
+  {name:"光电效应与波粒二象性", kw:[["光电效应",5],["逸出功",5],["光子",3],["截止频率",5],["遏止电压",5],["普朗克",4],["波粒二象性",5],["康普顿",4],["光电子",4]]},
+  {name:"原子结构与能级", kw:[["玻尔",5],["能级",5],["跃迁",5],["氢原子",4],["光谱",3],["α粒子散射",5],["卢瑟福",4],["核式结构",4],["电离",3],["基态",3],["激发态",3]]},
+  {name:"原子核", kw:[["半衰期",5],["衰变",4],["核反应",5],["质量亏损",5],["结合能",5],["比结合能",4],["裂变",4],["聚变",4],["放射性",4],["核能",3],["质能方程",4],["β衰变",4],["α衰变",4]]}
+ ]},
+ {chapter:"物理实验", types:[
+  {name:"力学实验", kw:[["验证牛顿",5],["验证机械能守恒",5],["验证动量守恒",5],["探究加速度",5],["研究平抛",5],["游标卡尺",4],["螺旋测微器",4],["气垫导轨",4],["探究弹力和弹簧伸长",5]]},
+  {name:"电学实验", kw:[["测电阻",4],["伏安法",5],["多用电表",5],["欧姆表",4],["测电动势",5],["描绘小灯泡",5],["半偏法",5],["电桥",4],["电阻箱",3],["内接法",4],["外接法",4],["分压",3],["限流",3],["测定金属的电阻率",5]]}
+ ]}
+];
+var CHAPTERS = TAXONOMY.map(function(c){return c.chapter});
+CHAPTERS.push("未分类");
+var UNC = "未分类题型";
+
+/* SECTION: classifier */
+function countOccur(text, kw){
+  if(!kw) return 0;
+  var n=0, i=text.indexOf(kw);
+  while(i!==-1){ n++; i=text.indexOf(kw, i+kw.length); }
+  return n;
+}
+function classify(text){
+  var t=(text||"").toLowerCase();
+  var results=[];
+  TAXONOMY.forEach(function(ch){
+    ch.types.forEach(function(tp){
+      var score=0, hits=[];
+      tp.kw.forEach(function(pair){
+        var c=countOccur(t, pair[0].toLowerCase());
+        if(c>0){ score += c*pair[1]; hits.push(pair[0]); }
+      });
+      if(score>0) results.push({chapter:ch.chapter, type:tp.name, score:score, hits:hits});
+    });
+  });
+  results.sort(function(a,b){return b.score-a.score});
+  return results;
+}
+
+/* SECTION: storage */
+var KEY="physicsErrorBook.v1";
+var entries=[];
+function load(){
+  try{
+    var raw=localStorage.getItem(KEY);
+    if(raw){ entries=JSON.parse(raw)||[]; return; }
+  }catch(e){}
+  entries=makeSamples();
+  save();
+}
+function save(){
+  try{ localStorage.setItem(KEY, JSON.stringify(entries)); }
+  catch(e){ toast("保存失败：浏览器存储空间不足或不可用，建议导出备份后删除部分带照片的旧错题"); }
+}
+function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,7); }
+function makeSamples(){
+  var now=Date.now();
+  return [
+    {id:uid(), question:"一质量为 2kg 的物体从倾角 30° 的粗糙斜面顶端由静止下滑，斜面长 4m，动摩擦因数为 0.2，g 取 10m/s²，求物体滑到底端时的速度大小。",
+     wrong:"直接用机械能守恒 mgh = ½mv²，忽略了摩擦力做功。", right:"有摩擦时机械能不守恒，用动能定理：mgL·sinθ − μmg·cosθ·L = ½mv²，代入求得 v。",
+     reason:"概念不清", source:"示例题目", chapter:"力学", type:"功和能", autoType:true, mastered:false, createdAt:now-86400000*3, sample:true},
+    {id:uid(), question:"带电粒子以速度 v 垂直射入磁感应强度为 B 的匀强磁场，粒子质量 m、电荷量 q，求粒子做圆周运动的半径和周期。",
+     wrong:"把洛伦兹力方向判断成与速度同向，半径公式记成 r=mv/(qB²)。", right:"洛伦兹力提供向心力：qvB = mv²/r，得 r = mv/(qB)，T = 2πm/(qB)，周期与速度无关。",
+     reason:"公式记错 / 用错", source:"示例题目", chapter:"电磁学", type:"磁场对电流与电荷的作用", autoType:true, mastered:false, createdAt:now-86400000*2, sample:true},
+    {id:uid(), question:"小球从高 5m 处以 10m/s 的初速度水平抛出，不计空气阻力，g 取 10m/s²，求落地时间和水平位移。",
+     wrong:"把竖直方向也当成匀速运动计算时间。", right:"平抛运动竖直方向是自由落体：h = ½gt² 得 t = 1s；水平方向匀速：x = v₀t = 10m。",
+     reason:"思路方法错误", source:"示例题目", chapter:"力学", type:"抛体与曲线运动", autoType:true, mastered:true, createdAt:now-86400000, sample:true},
+    {id:uid(), question:"氢原子从 n=3 能级跃迁到 n=2 能级时辐射光子，已知 E₃=-1.51eV，E₂=-3.4eV，求辐射光子的能量，并判断能否使逸出功为 2.0eV 的金属发生光电效应。",
+     wrong:"能级差算成 E₃+E₂，符号处理出错。", right:"光子能量 hν = E₃ − E₂ = 1.89eV < 2.0eV，不能发生光电效应。",
+     reason:"计算失误", source:"示例题目", chapter:"近代物理", type:"原子结构与能级", autoType:true, mastered:false, createdAt:now-3600000, sample:true}
+  ];
+}
+
+/* SECTION: dom helpers */
+function $(id){ return document.getElementById(id); }
+function toast(msg){
+  var t=$("toast"); t.textContent=msg; t.classList.add("show");
+  clearTimeout(toast._tm); toast._tm=setTimeout(function(){t.classList.remove("show")},2200);
+}
+function fmtDate(ts){
+  var d=new Date(ts);
+  function p(n){return (n<10?"0":"")+n}
+  return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate());
+}
+function fillSelect(sel, options, keepValue){
+  var old = keepValue ? sel.value : "";
+  sel.textContent="";
+  options.forEach(function(o){
+    var op=document.createElement("option");
+    if(typeof o==="string"){ op.value=o; op.textContent=o; }
+    else { op.value=o.value; op.textContent=o.label; }
+    sel.appendChild(op);
+  });
+  if(old && options.some(function(o){return (typeof o==="string"?o:o.value)===old})) sel.value=old;
+}
+function typesOfChapter(ch){
+  var found=TAXONOMY.filter(function(c){return c.chapter===ch})[0];
+  return found ? found.types.map(function(t){return t.name}) : [UNC];
+}
+function allTypes(){
+  var arr=[];
+  TAXONOMY.forEach(function(c){ c.types.forEach(function(t){ arr.push(t.name); }); });
+  arr.push(UNC);
+  return arr;
+}
+
+/* SECTION: form & live classify */
+var editingId=null;
+var autoPick=null;      // 最近一次自动识别结果
+var userTouchedType=false;
+
+function refreshChapterSelect(){
+  fillSelect($("fChapter"), CHAPTERS, true);
+  refreshTypeSelect();
+}
+function refreshTypeSelect(){
+  var ch=$("fChapter").value;
+  fillSelect($("fType"), typesOfChapter(ch), true);
+}
+function renderClassify(){
+  var text=$("fQuestion").value.trim();
+  var main=$("clsMain"), hint=$("clsHint"), chips=$("clsChips");
+  chips.textContent="";
+  if(!text){
+    autoPick=null;
+    main.textContent="输入题目后自动分析";
+    hint.textContent="基于题干中的物理关键词匹配高中物理常见题型，可随时手动改选。";
+    return;
+  }
+  var res=classify(text);
+  if(res.length===0){
+    autoPick=null;
+    main.textContent="暂未识别出题型";
+    hint.textContent="题干关键词不足，请手动选择章节和题型，或补充更完整的题干。";
+    if(!userTouchedType){ $("fChapter").value="未分类"; refreshTypeSelect(); }
+    return;
+  }
+  autoPick=res[0];
+  var total=res.reduce(function(s,r){return s+r.score},0);
+  var ratio=res[0].score/total;
+  var conf= ratio>=0.55 ? "把握较高" : (ratio>=0.35 ? "把握中等，建议核对" : "把握较低，请人工确认");
+  main.textContent=res[0].chapter+" · "+res[0].type;
+  hint.textContent="命中关键词："+res[0].hits.slice(0,6).join("、")+"（"+conf+"）";
+  res.slice(0,3).forEach(function(r,i){
+    var c=document.createElement("button");
+    c.type="button";
+    c.className="chip"+(i===0?" hit":"");
+    c.textContent=r.chapter+" / "+r.type;
+    c.addEventListener("click",function(){
+      $("fChapter").value=r.chapter; refreshTypeSelect(); $("fType").value=r.type;
+      userTouchedType=true;
+      renderClassifyMarks(r);
+    });
+    chips.appendChild(c);
+  });
+  if(!userTouchedType){
+    $("fChapter").value=res[0].chapter;
+    refreshTypeSelect();
+    $("fType").value=res[0].type;
+  }
+}
+function renderClassifyMarks(pick){
+  $("clsMain").textContent=pick.chapter+" · "+pick.type+"（已手动选定）";
+}
+function resetForm(){
+  editingId=null; userTouchedType=false; autoPick=null;
+  $("formTitle").textContent="录入新错题";
+  $("btnSave").textContent="保存错题";
+  $("btnCancelEdit").classList.add("hidden");
+  ["fQuestion","fWrong","fRight","fSource"].forEach(function(id){$(id).value=""});
+  clearPhoto();
+  $("fReason").selectedIndex=0;
+  $("fChapter").selectedIndex=0; refreshTypeSelect();
+  renderClassify();
+}
+function saveEntry(){
+  var q=$("fQuestion").value.trim();
+  if(!q){ toast("请先填写题目内容"); $("fQuestion").focus(); return; }
+  var ch=$("fChapter").value, tp=$("fType").value;
+  var isAuto = autoPick && autoPick.chapter===ch && autoPick.type===tp && !userTouchedType;
+  var data={
+    question:q, wrong:$("fWrong").value.trim(), right:$("fRight").value.trim(),
+    reason:$("fReason").value, source:$("fSource").value.trim(),
+    chapter:ch, type:tp, autoType:!!isAuto, photo:pendingPhoto||""
+  };
+  if(editingId){
+    var e=entries.filter(function(x){return x.id===editingId})[0];
+    if(e){ Object.keys(data).forEach(function(k){e[k]=data[k]}); }
+    toast("错题已更新");
+  }else{
+    data.id=uid(); data.mastered=false; data.createdAt=Date.now();
+    entries.unshift(data);
+    toast("已保存，自动归纳为「"+tp+"」");
+  }
+  save(); resetForm(); refreshAll();
+}
+
+/* SECTION: list rendering */
+function currentFiltered(){
+  var ch=$("fltChapter").value, tp=$("fltType").value, st=$("fltStatus").value;
+  var kw=$("fltSearch").value.trim().toLowerCase();
+  return entries.filter(function(e){
+    if(ch && e.chapter!==ch) return false;
+    if(tp && e.type!==tp) return false;
+    if(st==="todo" && e.mastered) return false;
+    if(st==="master" && !e.mastered) return false;
+    if(kw && e.question.toLowerCase().indexOf(kw)===-1) return false;
+    return true;
+  }).sort(function(a,b){return b.createdAt-a.createdAt});
+}
+function renderList(){
+  var box=$("entryList"); box.textContent="";
+  var list=currentFiltered();
+  $("listMeta").textContent="共 "+list.length+" 条（全部 "+entries.length+" 条）";
+  if(list.length===0){
+    var em=document.createElement("div"); em.className="empty";
+    em.textContent= entries.length===0 ? "还没有错题，去「录入错题」记下第一道吧。" : "没有符合筛选条件的错题。";
+    box.appendChild(em); return;
+  }
+  var tpl=$("tplEntry");
+  list.forEach(function(e){
+    var node=tpl.content.cloneNode(true);
+    var art=node.querySelector(".entry");
+    art.dataset.id=e.id;
+    if(bulkMode){
+      art.classList.add("bulk-on");
+      var cb=document.createElement("input");
+      cb.type="checkbox"; cb.className="bulk-check"; cb.checked=!!bulkSel[e.id];
+      cb.setAttribute("aria-label","选择这道错题");
+      cb.addEventListener("change",function(){ bulkSel[e.id]=cb.checked; updateBulkUI(); });
+      art.insertBefore(cb,art.firstChild);
+    }
+    node.querySelector('[data-f="chapter"]').textContent=e.chapter;
+    node.querySelector('[data-f="type"]').textContent=e.type;
+    var af=node.querySelector('[data-f="autoFlag"]');
+    af.textContent=e.autoType?"自动归纳":"手动归类";
+    af.classList.add(e.autoType?"auto":"manual");
+    var stb=node.querySelector('[data-f="status"]');
+    stb.textContent=e.mastered?"已掌握":"待攻克";
+    stb.classList.add(e.mastered?"master":"todo");
+    if(e.sample) node.querySelector('[data-f="sample"]').classList.remove("hidden");
+    node.querySelector('[data-f="question"]').textContent=displayText(e.question);
+    node.querySelector('[data-f="meta"]').textContent="错因："+e.reason+(e.source?" · 来源："+e.source:"")+" · "+fmtDate(e.createdAt);
+    var photoBlk=node.querySelector('[data-blk="photo"]');
+    if(e.photo){ node.querySelector('[data-f="photo"]').src=e.photo; } else { photoBlk.classList.add("hidden"); }
+    var wrongBlk=node.querySelector('[data-blk="wrong"]');
+    if(e.wrong){ node.querySelector('[data-f="wrong"]').textContent=displayText(e.wrong); } else { wrongBlk.classList.add("hidden"); }
+    var rightBlk=node.querySelector('[data-blk="right"]');
+    if(e.right){ node.querySelector('[data-f="right"]').textContent=displayText(e.right); } else { rightBlk.classList.add("hidden"); }
+    if(!e.wrong && !e.right) node.querySelector("details").classList.add("hidden");
+    node.querySelector('[data-act="master"]').textContent=e.mastered?"标记为待攻克":"标记已掌握";
+    box.appendChild(node);
+  });
+}
+function onListClick(ev){
+  var btn=ev.target.closest("button[data-act]");
+  if(!btn) return;
+  var art=ev.target.closest(".entry");
+  if(!art) return;
+  var id=art.dataset.id;
+  var e=entries.filter(function(x){return x.id===id})[0];
+  if(!e) return;
+  var act=btn.dataset.act;
+  if(act==="master"){
+    e.mastered=!e.mastered; save(); refreshAll();
+    toast(e.mastered?"已标记掌握，继续保持":"已移回待攻克");
+  }else if(act==="edit"){
+    editingId=id; userTouchedType=true;
+    $("formTitle").textContent="编辑错题";
+    $("btnSave").textContent="保存修改";
+    $("btnCancelEdit").classList.remove("hidden");
+    $("fQuestion").value=displayText(e.question); $("fWrong").value=displayText(e.wrong||""); $("fRight").value=displayText(e.right||"");
+    pendingPhoto=e.photo||""; updatePhotoUI(); $("ocrStatus").classList.add("hidden");
+    $("fReason").value=e.reason; $("fSource").value=e.source||"";
+    $("fChapter").value=e.chapter; refreshTypeSelect(); $("fType").value=e.type;
+    autoPick=null; renderClassify(); $("fChapter").value=e.chapter; refreshTypeSelect(); $("fType").value=e.type;
+    switchView("add");
+    window.scrollTo({top:0,behavior:"smooth"});
+  }else if(act==="del"){
+    if(btn.dataset.armed){
+      entries=entries.filter(function(x){return x.id!==id});
+      save(); refreshAll(); toast("已删除该错题");
+    }else{
+      btn.dataset.armed="1"; btn.textContent="再点一次确认删除";
+      setTimeout(function(){ if(btn.isConnected){ delete btn.dataset.armed; btn.textContent="删除"; } },2500);
+    }
+  }
+}
+
+/* SECTION: bulk */
+var bulkMode=false, bulkSel={};
+function bulkSelectedCount(){
+  var n=0;
+  for(var k in bulkSel){ if(bulkSel[k]) n++; }
+  return n;
+}
+function updateBulkUI(){
+  $("bulkCount").textContent="已选 "+bulkSelectedCount()+" 题";
+  var list=currentFiltered();
+  var all=list.length>0 && list.every(function(e){return bulkSel[e.id]});
+  $("btnBulkAll").textContent=all?"取消全选":"全选";
+  var del=$("btnBulkDel");
+  if(!del.dataset.armed) del.textContent="删除选中";
+}
+function setBulkMode(on){
+  bulkMode=on; bulkSel={};
+  $("bulkBar").classList.toggle("hidden",!on);
+  $("btnBulkMode").textContent=on?"退出批量":"批量管理";
+  renderList();
+  if(on) updateBulkUI();
+}
+
+/* SECTION: stats */
+function groupCount(list, keyFn){
+  var m={};
+  list.forEach(function(e){ var k=keyFn(e); m[k]=(m[k]||0)+1; });
+  return Object.keys(m).map(function(k){return {name:k,count:m[k]}}).sort(function(a,b){return b.count-a.count});
+}
+function renderBars(boxId, rows, max, weakFn){
+  var box=$(boxId); box.textContent="";
+  if(rows.length===0){
+    var em=document.createElement("div"); em.className="empty"; em.textContent="暂无数据"; box.appendChild(em); return;
+  }
+  var tpl=$("tplBar");
+  rows.forEach(function(r){
+    var node=tpl.content.cloneNode(true);
+    node.querySelector('[data-f="name"]').textContent=r.name;
+    node.querySelector('[data-f="count"]').textContent=r.count+" 题"+(r.extra?(" · "+r.extra):"");
+    var fill=node.querySelector('[data-f="fill"]');
+    if(weakFn && weakFn(r)) fill.classList.add("weak");
+    box.appendChild(node);
+    requestAnimationFrame(function(){ fill.style.width=Math.max(4, Math.round(r.count/max*100))+"%"; });
+  });
+}
+function renderStats(){
+  var total=entries.length;
+  var mastered=entries.filter(function(e){return e.mastered}).length;
+  $("stTotal").textContent=total;
+  $("stRate").textContent= total? Math.round(mastered/total*100)+"%" : "0%";
+  var chRows=groupCount(entries,function(e){return e.chapter});
+  var tpRows=groupCount(entries,function(e){return e.type});
+  var unmasteredByType={};
+  entries.forEach(function(e){ if(!e.mastered) unmasteredByType[e.type]=(unmasteredByType[e.type]||0)+1; });
+  tpRows.forEach(function(r){
+    var um=unmasteredByType[r.name]||0;
+    r.unmastered=um;
+    r.extra= um>0 ? (um+" 题待攻克") : "全部掌握";
+  });
+  var weak=tpRows.filter(function(r){return r.unmastered>0})[0];
+  $("stWeak").textContent= weak? weak.name : (total? "无薄弱项" : "-");
+  $("stWeak").style.fontSize = weak && weak.name.length>7 ? "16px" : "20px";
+  var maxCh=chRows.length?chRows[0].count:1;
+  var maxTp=tpRows.length?tpRows[0].count:1;
+  renderBars("chartChapter", chRows, maxCh, null);
+  renderBars("chartType", tpRows, maxTp, function(r){return r.unmastered>0});
+  var rsRows=groupCount(entries,function(e){return e.reason});
+  renderBars("chartReason", rsRows, rsRows.length?rsRows[0].count:1, null);
+  // 复习建议
+  var adv=$("adviceBox"); adv.textContent="";
+  if(total===0){
+    adv.textContent="录入错题后，这里会根据题型分布和掌握情况自动生成复习建议。";
+    return;
+  }
+  var b=document.createElement("b"); b.textContent="根据当前错题数据："; adv.appendChild(b);
+  var ul=document.createElement("ul");
+  var weakTypes=tpRows.filter(function(r){return r.unmastered>0}).slice(0,3);
+  if(weakTypes.length){
+    var li=document.createElement("li");
+    li.textContent="优先攻克薄弱题型："+weakTypes.map(function(r){return "「"+r.name+"」("+r.unmastered+" 题未掌握)"}).join("、")+"。建议先重做这几道错题，再看正确解法归纳通法。";
+    ul.appendChild(li);
+  }
+  if(chRows.length){
+    var li2=document.createElement("li");
+    li2.textContent="错题最集中的章节是「"+chRows[0].name+"」（"+chRows[0].count+" 题），可安排一次该章节的专题梳理。";
+    ul.appendChild(li2);
+  }
+  if(rsRows.length){
+    var li3=document.createElement("li");
+    li3.textContent="最常见错因是「"+rsRows[0].name+"」（"+rsRows[0].count+" 题）"+(rsRows[0].name==="计算失误"?"，建议解题时保留完整代入步骤并复核单位。":rsRows[0].name==="概念不清"?"，建议回归课本对应概念，配合典型例题辨析。":rsRows[0].name==="审题失误"?"，建议养成圈画关键词（恰好、缓慢、光滑、不计阻力等）的习惯。":"，建议针对性整理该类错误的检查清单。");
+    ul.appendChild(li3);
+  }
+  if(mastered===total){
+    var li4=document.createElement("li");
+    li4.textContent="当前所有错题均已标记掌握，建议隔 3～7 天抽查重做，防止遗忘。";
+    ul.appendChild(li4);
+  }
+  adv.appendChild(ul);
+}
+
+/* SECTION: header & banner */
+function renderHeader(){
+  var total=entries.length;
+  var mastered=entries.filter(function(e){return e.mastered}).length;
+  var types={}; entries.forEach(function(e){types[e.type]=1});
+  $("hsTotal").textContent=total;
+  $("hsTodo").textContent=total-mastered;
+  $("hsMaster").textContent=mastered;
+  $("hsTypes").textContent=Object.keys(types).length;
+  var samples=entries.filter(function(e){return e.sample}).length;
+  $("sampleBanner").classList.toggle("hidden", samples===0);
+  $("sampleCount").textContent=samples;
+}
+function refreshFilters(){
+  var chUsed={}; var tpUsed={};
+  entries.forEach(function(e){chUsed[e.chapter]=1; tpUsed[e.type]=1});
+  var chOpts=[{value:"",label:"全部章节"}].concat(Object.keys(chUsed).map(function(c){return c}));
+  var tpOpts=[{value:"",label:"全部题型"}].concat(Object.keys(tpUsed).map(function(t){return t}));
+  fillSelect($("fltChapter"), chOpts, true);
+  fillSelect($("fltType"), tpOpts, true);
+}
+function refreshAll(){
+  renderHeader(); refreshFilters(); renderList(); renderStats();
+}
+
+/* SECTION: photo ocr */
+var pendingPhoto="";
+var ocrWorkers={fast:null,best:null}, ocrBusy=false;
+var OCR_LIBS=[
+  {lib:"https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js",
+   worker:"https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js",
+   core:"https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1"},
+  {lib:"https://registry.npmmirror.com/tesseract.js/5.1.1/files/dist/tesseract.min.js",
+   worker:"https://registry.npmmirror.com/tesseract.js/5.1.1/files/dist/worker.min.js",
+   core:"https://registry.npmmirror.com/tesseract.js-core/5.1.1/files"},
+  {lib:"https://unpkg.com/tesseract.js@5.1.1/dist/tesseract.min.js",
+   worker:"https://unpkg.com/tesseract.js@5.1.1/dist/worker.min.js",
+   core:"https://unpkg.com/tesseract.js-core@5.1.1"}
+];
+function loadScript(url){
+  return new Promise(function(resolve,reject){
+    var s=document.createElement("script");
+    s.src=url; s.async=true;
+    s.onload=function(){resolve()};
+    s.onerror=function(){s.remove();reject(new Error("脚本加载失败"))};
+    document.head.appendChild(s);
+  });
+}
+function setOcrStatus(msg,isErr){
+  var el=$("ocrStatus");
+  el.classList.remove("hidden");
+  el.classList.toggle("err",!!isErr);
+  el.textContent=msg;
+}
+function ocrLogger(m){
+  var map={"loading tesseract core":"加载识别核心","initializing tesseract":"初始化引擎",
+    "loading language traineddata":"下载中文识别模型","initializing api":"准备识别",
+    "recognizing text":"识别中"};
+  var label=map[m.status]||m.status;
+  var pct=(typeof m.progress==="number")?" "+Math.round(m.progress*100)+"%":"";
+  setOcrStatus(label+pct+"…");
+}
+function getOcrWorker(best){
+  var key=best?"best":"fast";
+  if(ocrWorkers[key]) return Promise.resolve(ocrWorkers[key]);
+  var langs = best
+    ? [{lang:"https://cdn.jsdelivr.net/gh/tesseract-ocr/tessdata_best@main",gzip:false},
+       {lang:"https://tessdata.projectnaptha.com/4.0.0",gzip:true}]
+    : [{lang:"https://cdn.jsdelivr.net/gh/tesseract-ocr/tessdata_fast@main",gzip:false},
+       {lang:"https://tessdata.projectnaptha.com/4.0.0",gzip:true}];
+  var combos=[];
+  OCR_LIBS.forEach(function(l){ langs.forEach(function(g){
+    combos.push({lib:l.lib,worker:l.worker,core:l.core,lang:g.lang,gzip:g.gzip});
+  }); });
+  var idx=0;
+  function attempt(){
+    if(idx>=combos.length) return Promise.reject(new Error("识别引擎加载失败"));
+    var cfg=combos[idx++];
+    var prep = window.Tesseract ? Promise.resolve() : loadScript(cfg.lib);
+    return prep.then(function(){
+      return Promise.race([
+        window.Tesseract.createWorker(best?"chi_sim":"chi_sim+eng",1,{
+          workerPath:cfg.worker, corePath:cfg.core, langPath:cfg.lang, gzip:cfg.gzip,
+          logger:ocrLogger
+        }),
+        new Promise(function(_,rej){ setTimeout(function(){rej(new Error("加载超时"))},180000); })
+      ]);
+    }).then(function(w){ ocrWorkers[key]=w; return w; })
+      .catch(function(){ return attempt(); });
+  }
+  return attempt();
+}
+function preprocessForOcr(src){
+  return new Promise(function(resolve,reject){
+    var url=URL.createObjectURL(src);
+    var img=new Image();
+    img.onload=function(){
+      URL.revokeObjectURL(url);
+      var w=img.naturalWidth, h=img.naturalHeight;
+      if(!w||!h){ reject(new Error("图片为空")); return; }
+      var scale=Math.min(3, Math.max(1, 1600/Math.max(w,h)));
+      if(Math.max(w,h)*scale>2400) scale=2400/Math.max(w,h);
+      var cw=Math.max(1,Math.round(w*scale)), ch=Math.max(1,Math.round(h*scale));
+      var cv=document.createElement("canvas"); cv.width=cw; cv.height=ch;
+      var ctx=cv.getContext("2d");
+      ctx.drawImage(img,0,0,cw,ch);
+      var id=ctx.getImageData(0,0,cw,ch), d=id.data, n=cw*ch;
+      var gray=new Uint8ClampedArray(n);
+      for(var i=0;i<n;i++){ gray[i]=(d[i*4]*0.299+d[i*4+1]*0.587+d[i*4+2]*0.114)|0; }
+      var stride=cw+1, integ=new Float64Array(stride*(ch+1));
+      for(var y=0;y<ch;y++){
+        var row=0;
+        for(var x=0;x<cw;x++){
+          row+=gray[y*cw+x];
+          integ[(y+1)*stride+(x+1)]=integ[y*stride+(x+1)]+row;
+        }
+      }
+      var win=Math.max(15, Math.round(cw/30)); if(win%2===0) win++;
+      var r=(win-1)/2, C=8;
+      for(var y=0;y<ch;y++){
+        var y1=Math.max(0,y-r), y2=Math.min(ch-1,y+r);
+        for(var x=0;x<cw;x++){
+          var x1=Math.max(0,x-r), x2=Math.min(cw-1,x+r);
+          var area=(x2-x1+1)*(y2-y1+1);
+          var sum=integ[(y2+1)*stride+(x2+1)]-integ[y1*stride+(x2+1)]-integ[(y2+1)*stride+x1]+integ[y1*stride+x1];
+          var v=gray[y*cw+x]>(sum/area-C)?255:0;
+          var j=(y*cw+x)*4;
+          d[j]=d[j+1]=d[j+2]=v; d[j+3]=255;
+        }
+      }
+      ctx.putImageData(id,0,0);
+      resolve(cv);
+    };
+    img.onerror=function(){ URL.revokeObjectURL(url); reject(new Error("图片预处理失败")); };
+    img.src=url;
+  });
+}
+function compressPhoto(file){
+  return new Promise(function(resolve,reject){
+    var url=URL.createObjectURL(file);
+    var img=new Image();
+    img.onload=function(){
+      var max=900, w=img.naturalWidth, h=img.naturalHeight;
+      var scale=Math.min(1, max/Math.max(w,h));
+      var cv=document.createElement("canvas");
+      cv.width=Math.max(1,Math.round(w*scale));
+      cv.height=Math.max(1,Math.round(h*scale));
+      cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);
+      URL.revokeObjectURL(url);
+      try{ resolve(cv.toDataURL("image/jpeg",0.65)); }
+      catch(e){ reject(new Error("图片处理失败")); }
+    };
+    img.onerror=function(){ URL.revokeObjectURL(url); reject(new Error("无法读取该图片格式，请用 JPG/PNG 或截图")); };
+    img.src=url;
+  });
+}
+function updatePhotoUI(){
+  var pv=$("photoPreview");
+  if(pendingPhoto){ pv.src=pendingPhoto; pv.classList.remove("hidden"); $("btnRemovePhoto").classList.remove("hidden"); }
+  else { pv.removeAttribute("src"); pv.classList.add("hidden"); $("btnRemovePhoto").classList.add("hidden"); }
+}
+function clearPhoto(){
+  pendingPhoto=""; updatePhotoUI();
+  $("ocrStatus").classList.add("hidden");
+}
+function cleanOcrText(t){
+  t=(t||"").replace(/\r/g,"");
+  var cjk="\\u4e00-\\u9fff，。、；：？！（）";
+  t=t.replace(new RegExp("(["+cjk+"])[ \\t]+(?=["+cjk+"])","g"),"$1");
+  t=t.split("\n").map(function(l){return l.trim()}).join("\n").replace(/\n{3,}/g,"\n\n");
+  return t.trim();
+}
+function handlePhoto(file){
+  if(!file) return;
+  if(ocrBusy){ toast("上一张照片还在识别中，请稍候"); return; }
+  if(file.type && file.type.indexOf("image/")!==0){ toast("请选择图片文件"); return; }
+  openCropper(file);
+}
+function runOcr(file, psm){
+  ocrBusy=true;
+  var best=$("chkBest").checked;
+  var ocrSource=null;
+  setOcrStatus("正在预处理图像（增强文字清晰度）…");
+  preprocessForOcr(file).catch(function(){ return file; }).then(function(src){
+    ocrSource=src;
+    return compressPhoto(file);
+  }).then(function(dataUrl){
+    pendingPhoto=dataUrl; updatePhotoUI();
+    setOcrStatus(ocrWorkers[best?"best":"fast"]?"正在识别文字…":"正在加载识别引擎（首次需联网下载"+(best?"，高精度模型较大，请耐心等待":"")+"）…");
+    return getOcrWorker(best);
+  }).then(function(w){
+    return w.setParameters({
+      tessedit_pageseg_mode: psm||"6",
+      preserve_interword_spaces:"1",
+      user_defined_dpi:"300"
+    }).then(function(){ return w.recognize(ocrSource); });
+  }).then(function(ret){
+    var text=cleanOcrText(ret && ret.data ? ret.data.text : "");
+    if(!text){
+      setOcrStatus("未识别出文字。照片已保留，请手动输入题干后保存。",true);
+    }else{
+      var q=$("fQuestion");
+      q.value = q.value.trim() ? (q.value.trim()+"\n"+text) : text;
+      userTouchedType=false;
+      renderClassify();
+      setOcrStatus("识别完成，已自动归纳题型。请核对题干文字（公式、上下标可能识别不准）。");
+      toast("识别完成，请核对题干");
+    }
+  }).catch(function(err){
+    setOcrStatus("自动识别失败（"+(err&&err.message?err.message:"网络或引擎问题")+"）。照片已保留，可手动输入题干，题型仍会自动归纳。",true);
+  }).then(function(){ ocrBusy=false; });
+}
+
+/* SECTION: crop */
+var cropFile=null;
+var cropBox={x:0,y:0,w:0,h:0};
+var cropDrag=null;
+function stageRect(){ return $("cropStage").getBoundingClientRect(); }
+function imgRect(){
+  var r=$("cropImage").getBoundingClientRect(), s=stageRect();
+  return {x:r.left-s.left, y:r.top-s.top, w:r.width, h:r.height};
+}
+function clampBox(){
+  var ir=imgRect();
+  cropBox.w=Math.max(1,Math.min(cropBox.w,ir.w));
+  cropBox.h=Math.max(1,Math.min(cropBox.h,ir.h));
+  cropBox.x=Math.max(ir.x,Math.min(cropBox.x,ir.x+ir.w-cropBox.w));
+  cropBox.y=Math.max(ir.y,Math.min(cropBox.y,ir.y+ir.h-cropBox.h));
+}
+function drawBox(){
+  var b=$("cropBox");
+  b.style.left=cropBox.x+"px"; b.style.top=cropBox.y+"px";
+  b.style.width=cropBox.w+"px"; b.style.height=cropBox.h+"px";
+}
+function openCropper(file){
+  cropFile=file;
+  var url=URL.createObjectURL(file);
+  var im=$("cropImage");
+  im.onload=function(){
+    URL.revokeObjectURL(url);
+    $("cropModal").classList.remove("hidden");
+    requestAnimationFrame(function(){
+      var ir=imgRect();
+      cropBox={x:ir.x+ir.w*0.08, y:ir.y+ir.h*0.08, w:ir.w*0.84, h:ir.h*0.84};
+      drawBox();
+    });
+  };
+  im.onerror=function(){ URL.revokeObjectURL(url); toast("无法读取该图片格式，请用 JPG/PNG 或截图"); };
+  im.src=url;
+}
+function closeCropper(){
+  $("cropModal").classList.add("hidden");
+  $("cropImage").removeAttribute("src");
+  cropFile=null; cropDrag=null;
+}
+function cropPointerDown(e){
+  if($("cropModal").classList.contains("hidden")) return;
+  var s=stageRect(), px=e.clientX-s.left, py=e.clientY-s.top;
+  var h=(e.target&&e.target.dataset)?e.target.dataset.h:null;
+  var ob={x:cropBox.x,y:cropBox.y,w:cropBox.w,h:cropBox.h};
+  if(h){ cropDrag={mode:h,sx:px,sy:py,ob:ob}; }
+  else if(px>=cropBox.x&&px<=cropBox.x+cropBox.w&&py>=cropBox.y&&py<=cropBox.y+cropBox.h){
+    cropDrag={mode:"move",sx:px,sy:py,ob:ob};
+  }else{
+    cropDrag={mode:"new",sx:px,sy:py,ob:null};
+    cropBox={x:px,y:py,w:1,h:1};
+  }
+  try{ $("cropStage").setPointerCapture(e.pointerId); }catch(err){}
+  e.preventDefault();
+}
+function cropPointerMove(e){
+  if(!cropDrag) return;
+  var s=stageRect(), px=e.clientX-s.left, py=e.clientY-s.top;
+  var d=cropDrag, dx=px-d.sx, dy=py-d.sy, m=d.mode, ob=d.ob;
+  if(m==="move"){ cropBox.x=ob.x+dx; cropBox.y=ob.y+dy; }
+  else if(m==="new"){
+    cropBox.x=Math.min(d.sx,px); cropBox.y=Math.min(d.sy,py);
+    cropBox.w=Math.abs(px-d.sx); cropBox.h=Math.abs(py-d.sy);
+  }else{
+    var x1=ob.x,y1=ob.y,x2=ob.x+ob.w,y2=ob.y+ob.h;
+    if(m==="nw"||m==="sw") x1=ob.x+dx;
+    if(m==="ne"||m==="se") x2=ob.x+ob.w+dx;
+    if(m==="nw"||m==="ne") y1=ob.y+dy;
+    if(m==="sw"||m==="se") y2=ob.y+ob.h+dy;
+    cropBox.x=Math.min(x1,x2); cropBox.y=Math.min(y1,y2);
+    cropBox.w=Math.abs(x2-x1); cropBox.h=Math.abs(y2-y1);
+  }
+  clampBox(); drawBox();
+  e.preventDefault();
+}
+function cropPointerUp(){ cropDrag=null; }
+function cropConfirm(){
+  var im=$("cropImage"), ir=imgRect();
+  if(!cropFile||!ir.w||!ir.h){ closeCropper(); return; }
+  var sx=im.naturalWidth/ir.w, sy=im.naturalHeight/ir.h;
+  var x=Math.max(0,(cropBox.x-ir.x)*sx), y=Math.max(0,(cropBox.y-ir.y)*sy);
+  var w=Math.min(im.naturalWidth-x, cropBox.w*sx), h=Math.min(im.naturalHeight-y, cropBox.h*sy);
+  if(w<20||h<20){ toast("框选区域太小，请拉大选择框"); return; }
+  var cv=document.createElement("canvas");
+  cv.width=Math.round(w); cv.height=Math.round(h);
+  cv.getContext("2d").drawImage(im,x,y,w,h,0,0,cv.width,cv.height);
+  closeCropper();
+  cv.toBlob(function(b){
+    if(b){ runOcr(b,"6"); } else { toast("裁剪失败，请重试"); }
+  },"image/jpeg",0.92);
+}
+
+/* SECTION: redo */
+var redoId=null;
+function redoPool(){ return entries.filter(function(e){return !e.mastered}); }
+function pickRedo(excludeId){
+  var pool=redoPool();
+  if(pool.length===0) return null;
+  var cand=pool.filter(function(e){return e.id!==excludeId});
+  if(cand.length===0) cand=pool;
+  return cand[Math.floor(Math.random()*cand.length)];
+}
+function renderRedo(keepCurrent){
+  var pool=redoPool();
+  $("redoMeta").textContent="待攻克 "+pool.length+" 题 · 随机抽取，先做再看答案";
+  var cur = keepCurrent ? entries.filter(function(e){return e.id===redoId && !e.mastered})[0] : null;
+  if(!cur){ cur=pickRedo(keepCurrent?null:redoId); redoId=cur?cur.id:null; $("redoWork").value=""; }
+  if(!cur){
+    $("redoBody").classList.add("hidden");
+    $("redoEmpty").classList.remove("hidden");
+    return;
+  }
+  $("redoEmpty").classList.add("hidden");
+  $("redoBody").classList.remove("hidden");
+  $("redoChapter").textContent=cur.chapter;
+  $("redoType").textContent=cur.type;
+  $("redoSample").classList.toggle("hidden", !cur.sample);
+  $("redoQuestion").textContent=displayText(cur.question);
+  var rp=$("redoPhoto");
+  if(cur.photo){ rp.src=cur.photo; rp.classList.remove("hidden"); }
+  else { rp.removeAttribute("src"); rp.classList.add("hidden"); }
+  $("redoAnswer").classList.add("hidden");
+  $("btnReveal").classList.remove("hidden");
+  if(cur.wrong){ $("redoWrongBlk").classList.remove("hidden"); $("redoWrong").textContent=displayText(cur.wrong); }
+  else { $("redoWrongBlk").classList.add("hidden"); }
+  if(cur.right){ $("redoRightBlk").classList.remove("hidden"); $("redoRight").textContent=displayText(cur.right); }
+  else { $("redoRightBlk").classList.add("hidden"); }
+  $("redoReason").textContent=cur.reason+(cur.source?" · 来源："+cur.source:"");
+}
+function redoNext(){
+  var cur=pickRedo(redoId);
+  redoId=cur?cur.id:null;
+  $("redoWork").value="";
+  renderRedo(true);
+}
+function redoJudge(mastered){
+  var e=entries.filter(function(x){return x.id===redoId})[0];
+  if(!e){ redoNext(); return; }
+  if(mastered){ e.mastered=true; save(); refreshAll(); toast("已标记掌握，继续下一题"); }
+  else { toast("已留在待攻克，稍后再练"); }
+  redoNext();
+}
+
+/* SECTION: views */
+function switchView(name){
+  document.querySelectorAll(".tab").forEach(function(t){ t.classList.toggle("active", t.dataset.view===name); });
+  document.querySelectorAll(".view").forEach(function(v){ v.classList.toggle("active", v.id==="view-"+name); });
+  if(name==="stats") renderStats();
+  if(name==="list") renderList();
+  if(name==="redo") renderRedo(true);
+}
+
+/* SECTION: import export */
+function exportData(){
+  if(entries.length===0){ toast("暂无数据可导出"); return; }
+  var blob=new Blob([JSON.stringify(entries,null,2)],{type:"application/json"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="物理错题本备份-"+fmtDate(Date.now())+".json";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href)},3000);
+  toast("已导出备份文件");
+}
+function mergeImported(arr){
+  if(!Array.isArray(arr)) throw new Error("格式不正确");
+  var added=0, skipped=0, ids={};
+  entries.forEach(function(e){ids[e.id]=1});
+  arr.forEach(function(e){
+    if(!e || typeof e.question!=="string" || !e.question.trim()) return;
+    if(typeof e.id==="string" && ids[e.id]){ skipped++; return; }
+    var item={
+      id: (typeof e.id==="string" && !ids[e.id]) ? e.id : uid(),
+      question:e.question, wrong:e.wrong||"", right:e.right||"",
+      reason:e.reason||"其他", source:e.source||"",
+      chapter: CHAPTERS.indexOf(e.chapter)>=0 ? e.chapter : "未分类",
+      type: allTypes().indexOf(e.type)>=0 ? e.type : UNC,
+      autoType:!!e.autoType, mastered:!!e.mastered,
+      createdAt: typeof e.createdAt==="number" ? e.createdAt : Date.now(),
+      sample:!!e.sample,
+      photo: (typeof e.photo==="string" && e.photo.indexOf("data:image")===0) ? e.photo : ""
+    };
+    ids[item.id]=1; entries.push(item); added++;
+  });
+  entries.sort(function(a,b){return b.createdAt-a.createdAt});
+  return {added:added, skipped:skipped};
+}
+function importData(file){
+  var reader=new FileReader();
+  reader.onload=function(){
+    try{
+      var res=mergeImported(JSON.parse(reader.result));
+      save(); refreshAll();
+      switchView("list");
+      toast("导入完成，新增 "+res.added+" 条"+(res.skipped?"，跳过重复 "+res.skipped+" 条":""));
+    }catch(err){ toast("导入失败：请选择本工具导出的 JSON 备份"); }
+  };
+  reader.readAsText(file);
+}
+/* SECTION: sync */
+var SYNC_KEY="physicsErrorBook.syncUrl";
+function setSyncStatus(msg,isErr){
+  var el=$("syncStatus");
+  el.classList.remove("hidden");
+  el.classList.toggle("err",!!isErr);
+  el.textContent=msg;
+}
+function syncPull(){
+  var url=$("syncUrl").value.trim();
+  if(!url){ toast("请先填写同步链接"); $("syncUrl").focus(); return; }
+  if(!/^https?:\/\//i.test(url)){ setSyncStatus("链接需以 http:// 或 https:// 开头",true); return; }
+  try{ localStorage.setItem(SYNC_KEY,url); }catch(e){}
+  setSyncStatus("正在从链接拉取…");
+  fetch(url,{cache:"no-store"}).then(function(r){
+    if(!r.ok) throw new Error("HTTP "+r.status);
+    return r.text();
+  }).then(function(txt){
+    var res=mergeImported(JSON.parse(txt));
+    save(); refreshAll();
+    setSyncStatus("同步完成：新增 "+res.added+" 条"+(res.skipped?"，已存在跳过 "+res.skipped+" 条":"")+"。");
+    toast("同步完成，新增 "+res.added+" 条");
+  }).catch(function(err){
+    setSyncStatus("拉取失败："+(err&&err.message?err.message:"网络错误")+"。若提示跨域(CORS)或 Failed to fetch，请改用允许跨域的链接（如 GitHub Gist raw），或把文件下载后用「导入错题」按钮导入。",true);
+  });
+}
+
+/* SECTION: math-text */
+var MATH_SYMBOLS={
+  alpha:"α",beta:"β",gamma:"γ",delta:"δ",epsilon:"ε",varepsilon:"ε",zeta:"ζ",eta:"η",theta:"θ",vartheta:"ϑ",iota:"ι",kappa:"κ",lambda:"λ",mu:"μ",nu:"ν",xi:"ξ",pi:"π",rho:"ρ",sigma:"σ",tau:"τ",upsilon:"υ",phi:"φ",varphi:"φ",chi:"χ",psi:"ψ",omega:"ω",
+  Gamma:"Γ",Delta:"Δ",Theta:"Θ",Lambda:"Λ",Xi:"Ξ",Pi:"Π",Sigma:"Σ",Upsilon:"Υ",Phi:"Φ",Psi:"Ψ",Omega:"Ω",
+  times:"×",div:"÷",cdot:"·",pm:"±",mp:"∓",leq:"≤",le:"≤",geq:"≥",ge:"≥",neq:"≠",ne:"≠",approx:"≈",equiv:"≡",sim:"∼",propto:"∝",ll:"≪",gg:"≫",
+  infty:"∞",partial:"∂",nabla:"∇",hbar:"ℏ",ell:"ℓ",Re:"ℜ",Im:"ℑ",
+  rightarrow:"→",to:"→",leftarrow:"←",Rightarrow:"⇒",Leftarrow:"⇐",Leftrightarrow:"⇔",leftrightarrow:"↔",uparrow:"↑",downarrow:"↓",
+  in:"∈",notin:"∉",subset:"⊂",subseteq:"⊆",cup:"∪",cap:"∩",emptyset:"∅",varnothing:"∅",
+  perp:"⊥",parallel:"∥",angle:"∠",odot:"⊙",otimes:"⊗",oplus:"⊕",therefore:"∴",because:"∵",
+  sum:"Σ",prod:"Π",int:"∫",iint:"∬",oint:"∮",
+  sin:"sin",cos:"cos",tan:"tan",cot:"cot",sec:"sec",csc:"csc",arcsin:"arcsin",arccos:"arccos",arctan:"arctan",
+  log:"log",ln:"ln",lg:"lg",exp:"exp",max:"max",min:"min",lim:"lim",
+  circ:"∘",degree:"°",prime:"′",ldots:"…",cdots:"⋯",dots:"…",vdots:"⋮",
+  quad:" ",qquad:" ",enspace:" ",thinspace:" ",negthinspace:""
+};
+var MATH_UNWRAP={text:1,textrm:1,textbf:1,textit:1,mathrm:1,mathbf:1,mathit:1,mathsf:1,mathtt:1,boldsymbol:1,operatorname:1,boxed:1,mathbb:1,mathcal:1,overbrace:1,underbrace:1};
+function mathTakeArg(str,pos){
+  while(str[pos]===" ") pos++;
+  if(str[pos]!=="{") return {arg:str[pos]||"",end:pos+1};
+  var depth=0;
+  for(var i=pos;i<str.length;i++){
+    if(str[i]==="{") depth++;
+    else if(str[i]==="}"){ depth--; if(depth===0) return {arg:str.slice(pos+1,i),end:i+1}; }
+  }
+  return {arg:str.slice(pos+1),end:str.length};
+}
+function convMath(str){
+  var out="",i=0;
+  while(i<str.length){
+    var ch=str[i];
+    if(ch==="\\"){
+      var m=/^\\([a-zA-Z]+)/.exec(str.slice(i));
+      if(!m){
+        var nx=str[i+1]||"";
+        if(nx===","||nx===";"||nx===" ") out+=" ";
+        else if(nx==="!"||nx===":") {}
+        else out+=nx;
+        i+=2; continue;
+      }
+      var cmd=m[1]; i+=m[0].length;
+      while(str[i]===" ") i++;
+      if(cmd==="sqrt"&&str[i]==="["){ var j=str.indexOf("]",i); if(j>=0) i=j+1; }
+      if(cmd==="frac"||cmd==="dfrac"||cmd==="tfrac"){
+        var a=mathTakeArg(str,i), b=mathTakeArg(str,a.end);
+        out+="("+convMath(a.arg)+")/("+convMath(b.arg)+")"; i=b.end; continue;
+      }
+      if(cmd==="sqrt"){ var a2=mathTakeArg(str,i); out+="√("+convMath(a2.arg)+")"; i=a2.end; continue; }
+      if(cmd==="overline"||cmd==="bar"){ var a3=mathTakeArg(str,i); out+=convMath(a3.arg)+"\u0305"; i=a3.end; continue; }
+      if(cmd==="vec"||cmd==="overrightarrow"){ var a4=mathTakeArg(str,i); out+=convMath(a4.arg)+"\u20D7"; i=a4.end; continue; }
+      if(cmd==="hat"||cmd==="widehat"){ var a5=mathTakeArg(str,i); out+=convMath(a5.arg)+"\u0302"; i=a5.end; continue; }
+      if(cmd==="dot"||cmd==="ddot"){ var a6=mathTakeArg(str,i); out+=convMath(a6.arg)+"\u0307"; i=a6.end; continue; }
+      if(cmd==="tilde"||cmd==="widetilde"){ var a7=mathTakeArg(str,i); out+=convMath(a7.arg)+"\u0303"; i=a7.end; continue; }
+      if(MATH_UNWRAP[cmd]){ var a8=mathTakeArg(str,i); out+=convMath(a8.arg); i=a8.end; continue; }
+      if(cmd==="begin"||cmd==="end"){ var a9=mathTakeArg(str,i); i=a9.end; continue; }
+      if(cmd==="left"||cmd==="right"||cmd==="limits"||cmd==="displaystyle"||cmd==="textstyle"||cmd==="scriptstyle"||cmd==="nonumber"||cmd==="notag"){ continue; }
+      if(MATH_SYMBOLS[cmd]!==undefined){ out+=MATH_SYMBOLS[cmd]; continue; }
+      out+=cmd; continue;
+    }
+    if(ch==="^"||ch==="_"){
+      var raw=str.slice(i+1);
+      var a10=mathTakeArg(str,i+1);
+      if(ch==="^"&&/^\s*\\?circ\s*$/.test(a10.arg)){ out+="°"; i=a10.end; continue; }
+      var v=convMath(a10.arg);
+      out+=ch+(v.length>1?"("+v+")":v);
+      i=a10.end; continue;
+    }
+    if(ch==="{"||ch==="}"||ch==="$"){ i++; continue; }
+    if(ch==="~"){ out+=" "; i++; continue; }
+    out+=ch; i++;
+  }
+  return out;
+}
+var SUP_MAP={"0":"⁰","1":"¹","2":"²","3":"³","4":"⁴","5":"⁵","6":"⁶","7":"⁷","8":"⁸","9":"⁹","+":"⁺","-":"⁻","(":"⁽",")":"⁾","n":"ⁿ","i":"ⁱ","′":"′","″":"″"};
+var SUB_MAP={"0":"₀","1":"₁","2":"₂","3":"₃","4":"₄","5":"₅","6":"₆","7":"₇","8":"₈","9":"₉","+":"₊","-":"₋","(":"₍",")":"₎","a":"ₐ","e":"ₑ","o":"ₒ","x":"ₓ","h":"ₕ","k":"ₖ","l":"ₗ","m":"ₘ","n":"ₙ","p":"ₚ","s":"ₛ","t":"ₜ"};
+function supText(v){
+  var o="";
+  for(var i=0;i<v.length;i++){ var c=SUP_MAP[v.charAt(i)]; if(!c) return "^"+(v.length>1?"("+v+")":v); o+=c; }
+  return o;
+}
+function subText(v){
+  var o="";
+  for(var i=0;i<v.length;i++){ var c=SUB_MAP[v.charAt(i)]; if(!c) return "_"+(v.length>1?"("+v+")":v); o+=c; }
+  return o;
+}
+function stripParenGroups(v){
+  var prev;
+  do{ prev=v; v=v.replace(/\([^()]*\)/g,""); }while(v!==prev);
+  return v;
+}
+function isSimpleTerm(v){
+  return !!v && !/[+\-±−*/\s]/.test(stripParenGroups(v));
+}
+function readGroup(t,i){
+  var d=0;
+  for(var j=i;j<t.length;j++){
+    if(t.charAt(j)==="(") d++;
+    else if(t.charAt(j)===")"){ d--; if(d===0) return {inner:t.slice(i+1,j),end:j+1}; }
+  }
+  return null;
+}
+function tidyMath(t){
+  t=t||"";
+  if(!t) return t;
+  t=t.replace(/√\(([^()])\)/g,"√$1");
+  t=t.replace(/\^([+-]?\d+[ni]?|[ni′″])/g,function(m,d){ var u=supText(d); return u.charAt(0)==="^"?m:u; });
+  t=t.replace(/_([0-9a-z]+)/g,function(m,d){ var u=subText(d); return u.charAt(0)==="_"?m:u; });
+  var out="",i=0;
+  while(i<t.length){
+    if(t.charAt(i)==="("){
+      var g=readGroup(t,i);
+      if(g && t.charAt(g.end)==="/" && t.charAt(g.end+1)==="("){
+        var g2=readGroup(t,g.end+1);
+        if(g2){
+          var a=tidyMath(g.inner), b=tidyMath(g2.inner);
+          out+=(isSimpleTerm(a)?a:"("+a+")")+"/"+(isSimpleTerm(b)?b:"("+b+")");
+          i=g2.end; continue;
+        }
+      }
+    }
+    out+=t.charAt(i); i++;
+  }
+  return out;
+}
+function displayText(t){ return tidyMath(latexToText(t||"")); }
+function latexToText(t){
+  t=t||"";
+  if(t.indexOf("\\")<0&&t.indexOf("$")<0&&t.indexOf("^{")<0&&t.indexOf("_{")<0) return t;
+  return convMath(t);
+}
+
+/* SECTION: docx import */
+var W_NS="http://schemas.openxmlformats.org/wordprocessingml/2006/main";
+var M_NS="http://schemas.openxmlformats.org/officeDocument/2006/math";
+var R_NS="http://schemas.openxmlformats.org/officeDocument/2006/relationships";
+function unzipDocx(buf){
+  var u8=new Uint8Array(buf), dv=new DataView(buf);
+  var eocd=-1;
+  for(var i=u8.length-22;i>=Math.max(0,u8.length-65558);i--){
+    if(dv.getUint32(i,true)===0x06054b50){eocd=i;break;}
+  }
+  if(eocd<0) return Promise.reject(new Error("不是有效的 .docx 文件"));
+  var count=dv.getUint16(eocd+10,true), p=dv.getUint32(eocd+16,true);
+  var entries=[];
+  for(var n=0;n<count;n++){
+    if(dv.getUint32(p,true)!==0x02014b50) break;
+    var method=dv.getUint16(p+10,true);
+    var csize=dv.getUint32(p+20,true);
+    var nl=dv.getUint16(p+28,true), el=dv.getUint16(p+30,true), cl=dv.getUint16(p+32,true);
+    var lho=dv.getUint32(p+42,true);
+    var name=new TextDecoder().decode(u8.subarray(p+46,p+46+nl));
+    var lnl=dv.getUint16(lho+26,true), lel=dv.getUint16(lho+28,true);
+    var start=lho+30+lnl+lel;
+    entries.push({name:name,method:method,data:u8.subarray(start,start+csize)});
+    p+=46+nl+el+cl;
+  }
+  var files={}, chain=Promise.resolve();
+  entries.forEach(function(en){
+    chain=chain.then(function(){
+      if(en.method===0){ files[en.name]=en.data; return; }
+      if(en.method===8){
+        var ds=new DecompressionStream("deflate-raw");
+        var stream=new Blob([en.data]).stream().pipeThrough(ds);
+        return new Response(stream).arrayBuffer().then(function(ab){ files[en.name]=new Uint8Array(ab); });
+      }
+    });
+  });
+  return chain.then(function(){ return files; });
+}
+function mathChild(node,ln){
+  if(!node) return null;
+  for(var i=0;i<node.childNodes.length;i++){
+    var c=node.childNodes[i];
+    if(c.nodeType!==1) continue;
+    var nm=c.nodeName||"", l=nm.indexOf(":")>=0?nm.slice(nm.indexOf(":")+1):nm;
+    if(l===ln) return c;
+  }
+  return null;
+}
+function mathText(node){
+  if(!node) return "";
+  if(node.nodeType===3) return node.textContent;
+  if(node.nodeType!==1) return "";
+  var nm=node.nodeName||"", ln=nm.indexOf(":")>=0?nm.slice(nm.indexOf(":")+1):nm;
+  if(ln==="t") return node.textContent;
+  if(ln==="f"){ return "("+mathText(mathChild(node,"num"))+")/("+mathText(mathChild(node,"den"))+")"; }
+  if(ln==="sSup"){ return mathText(mathChild(node,"e"))+"^"+mathText(mathChild(node,"sup")); }
+  if(ln==="sSub"){ return mathText(mathChild(node,"e"))+"_"+mathText(mathChild(node,"sub")); }
+  if(ln==="sSubSup"){ return mathText(mathChild(node,"e"))+"_"+mathText(mathChild(node,"sub"))+"^"+mathText(mathChild(node,"sup")); }
+  if(ln==="rad"){ return "√("+mathText(mathChild(node,"e"))+")"; }
+  if(ln==="nary"){
+    var chr=mathChild(node,"chr");
+    var c=(chr&&(chr.getAttribute("m:val")||chr.getAttributeNS(M_NS,"val")))||"∫";
+    var sub=mathText(mathChild(node,"sub")), sup=mathText(mathChild(node,"sup"));
+    return c+(sub?"_"+sub:"")+(sup?"^"+sup:"")+mathText(mathChild(node,"e"));
+  }
+  if(ln==="d"){
+    var inner="";
+    for(var i=0;i<node.childNodes.length;i++){
+      var cc=node.childNodes[i];
+      if(cc.nodeType===1){ var cn=cc.nodeName||""; if(cn.slice(cn.indexOf(":")+1)==="e") inner+=mathText(cc); }
+    }
+    return "("+inner+")";
+  }
+  var out="";
+  for(var j=0;j<node.childNodes.length;j++){ out+=mathText(node.childNodes[j]); }
+  return out;
+}
+function walkPara(node,imgs){
+  var out="";
+  for(var i=0;i<node.childNodes.length;i++){
+    var c=node.childNodes[i];
+    if(c.nodeType!==1) continue;
+    var nm=c.nodeName||"";
+    if(nm.indexOf("m:")===0){ out+=mathText(c); continue; }
+    if(nm==="w:t"){ out+=c.textContent; continue; }
+    if(nm==="w:tab"){ out+=" "; continue; }
+    if(nm==="w:br"){ out+="\n"; continue; }
+    if(nm==="w:pPr"||nm==="w:rPr") continue;
+    if(nm==="a:blip"){
+      var rid=c.getAttribute("r:embed");
+      if(rid&&imgs.indexOf(rid)<0) imgs.push(rid);
+      continue;
+    }
+    if(nm==="v:imagedata"){
+      var rid2=c.getAttribute("r:id");
+      if(rid2&&imgs.indexOf(rid2)<0) imgs.push(rid2);
+      continue;
+    }
+    out+=walkPara(c,imgs);
+  }
+  return out;
+}
+function escapeHtml(t){ return t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function readDocxNative(buf){
+  return unzipDocx(buf).then(function(files){
+    if(!files["word/document.xml"]) throw new Error("不是有效的 .docx 文档");
+    var xml=new TextDecoder("utf-8").decode(files["word/document.xml"]);
+    var doc=new DOMParser().parseFromString(xml,"application/xml");
+    var rels={};
+    if(files["word/_rels/document.xml.rels"]){
+      var rx=new TextDecoder("utf-8").decode(files["word/_rels/document.xml.rels"]);
+      var rd=new DOMParser().parseFromString(rx,"application/xml");
+      var rs=rd.getElementsByTagName("Relationship");
+      for(var i=0;i<rs.length;i++){ rels[rs[i].getAttribute("Id")]=rs[i].getAttribute("Target"); }
+    }
+    var mediaCache={};
+    function mediaDataUrl(rid){
+      if(mediaCache[rid]!==undefined) return Promise.resolve(mediaCache[rid]);
+      var target=rels[rid];
+      if(!target||/^https?:/.test(target)){ mediaCache[rid]=""; return Promise.resolve(""); }
+      var path=target.indexOf("word/")===0?target:"word/"+target.replace(/^\.\.\//,"");
+      var f=files[path];
+      if(!f){ mediaCache[rid]=""; return Promise.resolve(""); }
+      var ext=(path.split(".").pop()||"png").toLowerCase();
+      var mime=(ext==="jpg"||ext==="jpeg")?"image/jpeg":ext==="gif"?"image/gif":ext==="bmp"?"image/bmp":(ext==="emf"||ext==="wmf")?"":"image/png";
+      if(!mime){ mediaCache[rid]=""; return Promise.resolve(""); }
+      var bin="";
+      for(var i=0;i<f.length;i+=8192){ bin+=String.fromCharCode.apply(null,f.subarray(i,i+8192)); }
+      mediaCache[rid]="data:"+mime+";base64,"+btoa(bin);
+      return Promise.resolve(mediaCache[rid]);
+    }
+    var pEls=doc.getElementsByTagName("w:p"), paras=[];
+    for(var i=0;i<pEls.length;i++){
+      var imgs=[];
+      paras.push({text:walkPara(pEls[i],imgs),imgs:imgs});
+    }
+    var chain=Promise.resolve(), parts=[];
+    paras.forEach(function(pp){
+      chain=chain.then(function(){
+        return Promise.all(pp.imgs.map(mediaDataUrl)).then(function(urls){
+          var inner=escapeHtml(pp.text);
+          urls.forEach(function(u){ if(u) inner+='<img src="'+u+'">'; });
+          parts.push("<p>"+inner+"</p>");
+        });
+      });
+    });
+    return chain.then(function(){ return parts.join(""); });
+  });
+}
+var MAMMOTH_CDNS=[
+  "https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js",
+  "https://registry.npmmirror.com/mammoth/1.8.0/files/mammoth.browser.min.js",
+  "https://unpkg.com/mammoth@1.8.0/mammoth.browser.min.js"
+];
+var docxCandidates=[];
+function loadMammoth(){
+  if(window.mammoth) return Promise.resolve();
+  var i=0;
+  function attempt(){
+    if(i>=MAMMOTH_CDNS.length) return Promise.reject(new Error("Word 解析库加载失败，请检查网络"));
+    return loadScript(MAMMOTH_CDNS[i++]).then(function(){
+      if(!window.mammoth) throw new Error("解析库初始化失败");
+    }).catch(attempt);
+  }
+  return attempt();
+}
+function dataUrlToBlob(d){
+  var parts=d.split(","), meta=parts[0], b64=parts[1]||"";
+  var mime=(meta.match(/data:([^;]+)/)||[])[1]||"image/png";
+  var bin=atob(b64), arr=new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++) arr[i]=bin.charCodeAt(i);
+  return new Blob([arr],{type:mime});
+}
+function isQuestionStart(text, tag){
+  if(/^h[1-6]$/.test(tag)) return true;
+  var t=(text||"").trim();
+  if(/^\d{1,3}\s*[\.、．]\s*\S/.test(t)) return true;
+  if(/^第\s*[一二三四五六七八九十百\d]+\s*题/.test(t)) return true;
+  return false;
+}
+function questionNum(text){
+  var t=(text||"").trim(), m=t.match(/^(\d{1,3})\s*[\.、．)）]/);
+  if(m) return parseInt(m[1],10);
+  m=t.match(/^第\s*(\d{1,3})\s*题/);
+  if(m) return parseInt(m[1],10);
+  return null;
+}
+function parseAnswerKey(text){
+  var map={}, lastNum=null, lines=(text||"").split(/\n/);
+  for(var i=0;i<lines.length;i++){
+    var line=lines[i].trim();
+    if(!line) continue;
+    var bm=line.match(/^【\s*(\d{1,3})\s*】\s*(.*)$/);
+    if(bm){ lastNum=+bm[1]; map[lastNum]=bm[2]||""; continue; }
+    if(/^(【\s*(答案|解析|分析|详解|解答)\s*】|(答案|解析|分析|详解|解答)\s*[:：])/.test(line)){
+      if(lastNum!==null){ map[lastNum]=(map[lastNum]?map[lastNum]+"\n":"")+line; }
+      continue;
+    }
+    var rm=line.match(/^(\d{1,3})\s*[-—~～至]\s*(\d{1,3})\s*[:：]?\s*([A-Da-d][A-Da-d\s,，、]*)$/);
+    if(rm){
+      var lo=+rm[1], hi=+rm[2];
+      var letters=rm[3].replace(/[^A-Da-d]/g,"").toUpperCase();
+      if(hi>=lo && letters.length===hi-lo+1){
+        for(var n=lo;n<=hi;n++){ map[n]=letters.charAt(n-lo); }
+        lastNum=hi; continue;
+      }
+    }
+    var segRe=/(\d{1,3})\s*[\.、．)）]\s*/g, m2, segs=[];
+    while((m2=segRe.exec(line))){
+      var prevCh=m2.index>0?line.charAt(m2.index-1):"";
+      if(m2.index>0 && prevCh!==" " && prevCh!=="\t" && prevCh!=="　") continue;
+      var dotPos=m2.index+m2[1].length;
+      if(line.charAt(dotPos)==="." && /\d/.test(line.charAt(segRe.lastIndex)) && line.charAt(dotPos+1)!==" ") continue;
+      segs.push({num:+m2[1], start:m2.index, end:segRe.lastIndex});
+    }
+    if(segs.length){
+      for(var s2=0;s2<segs.length;s2++){
+        var content=line.slice(segs[s2].end, s2+1<segs.length?segs[s2+1].start:line.length).trim();
+        map[segs[s2].num]=content; lastNum=segs[s2].num;
+      }
+    }else if(lastNum!==null){
+      map[lastNum]=(map[lastNum]?map[lastNum]+"\n":"")+line;
+    }
+  }
+  return map;
+}
+function splitDocxHtml(html){
+  var anaStart=/^\s*(【\s*(解析|答案|解答|分析|详解)\s*】|(解析|答案|解答|详解|分析)\s*[:：])/;
+  var holder=document.createElement("div");
+  holder.innerHTML=html;
+  var blocks=holder.children, questions=[], cur=null, found=false;
+  var inAns=false, ansBuf=[];
+  function pushCur(){ if(cur&&(cur.text.trim()||cur.images.length)) questions.push(cur); cur=null; }
+  for(var i=0;i<blocks.length;i++){
+    var el=blocks[i], tag=el.tagName.toLowerCase();
+    var text=el.textContent||"", t=text.trim();
+    var imgs=el.querySelectorAll("img"), srcs=[];
+    for(var j=0;j<imgs.length;j++){ if(imgs[j].src) srcs.push(imgs[j].src); }
+    var ansHead=t.match(/^【?\s*(参考答案与解析|答案与解析|参考答案|试题答案|答案)\s*】?\s*[:：]?\s*$/);
+    if(!inAns && (ansHead || (/^h[1-6]$/.test(tag) && /答案/.test(t) && t.length<=25))){
+      inAns=true; pushCur(); continue;
+    }
+    if(inAns){ if(t) ansBuf.push(t); continue; }
+    if(isQuestionStart(text,tag)){
+      found=true; pushCur(); cur={text:text,images:srcs,analysis:"",source:""};
+    }else{
+      if(!cur) cur={text:"",images:[],analysis:"",source:""};
+      var sm=t.match(/^【\s*来源\s*[:：]\s*(.*?)\s*】$/);
+      if(sm){ cur.source=sm[1]; }
+      else if(anaStart.test(text)){ cur.analysis+=(cur.analysis?"\n":"")+text; }
+      else { cur.text+=(cur.text?"\n":"")+text; }
+      cur.images=cur.images.concat(srcs);
+    }
+  }
+  pushCur();
+  if(found){
+    while(questions.length && questionNum(questions[0].text)===null && !questions[0].images.length){ questions.shift(); }
+  }
+  var ansMap={}, seenNum={};
+  questions=questions.filter(function(q){
+    var n=questionNum(q.text);
+    if(n!==null){
+      var body=q.text.trim().replace(/^\d{1,3}\s*[\.、．)）]\s*/,"").trim();
+      if(seenNum[n] && /^[A-Da-d]{1,4}$/.test(body) && !q.images.length){
+        if(!ansMap[n]) ansMap[n]=body.toUpperCase();
+        return false;
+      }
+      seenNum[n]=1;
+    }
+    return true;
+  });
+  var keyMap=parseAnswerKey(ansBuf.join("\n"));
+  Object.keys(keyMap).forEach(function(k){ ansMap[k]=keyMap[k]; });
+  var matched=0;
+  questions.forEach(function(q){
+    var n=questionNum(q.text);
+    if(n!==null && ansMap[n]){
+      q.analysis+=(q.analysis?"\n":"")+"参考答案："+ansMap[n];
+      q.hasAnswer=true; matched++;
+    }
+  });
+  if(!questions.length && holder.textContent.trim()){
+    var all=holder.querySelectorAll("img"), as=[];
+    for(var k=0;k<all.length;k++){ if(all[k].src) as.push(all[k].src); }
+    questions=[{text:holder.textContent.trim(),images:as,analysis:""}];
+  }
+  questions.noNumbering=!found;
+  questions.answerCount=matched;
+  return questions;
+}
+function mammothHtml(file){
+  return loadMammoth().then(function(){ return file.arrayBuffer(); })
+    .then(function(buf){ return window.mammoth.convertToHtml({arrayBuffer:buf}); })
+    .then(function(r){ return r.value; });
+}
+function importDocx(file){
+  toast("正在解析 Word 文档…");
+  var prep;
+  if(typeof DecompressionStream!=="undefined"){
+    prep=file.arrayBuffer().then(readDocxNative).catch(function(){ return mammothHtml(file); });
+  }else{
+    prep=mammothHtml(file);
+  }
+  prep.then(function(html){
+      var qs=splitDocxHtml(html);
+      if(!qs.length){ toast("文档中没有可导入的文字内容"); return; }
+      docxCandidates=qs.map(function(q){
+        var cleanQ=displayText(q.text).trim(), cleanA=displayText(q.analysis||"");
+        var res=classify(cleanQ);
+        return {text:cleanQ, images:q.images, analysis:cleanA, source:q.source||"",
+          chapter:res.length?res[0].chapter:"未分类",
+          type:res.length?res[0].type:UNC,
+          auto:res.length>0, selected:true};
+      });
+      renderDocxPreview();
+      $("docxAnsInfo").textContent = qs.answerCount>0 ? "已自动把 "+qs.answerCount+" 条答案匹配到对应题号。" : "";
+      if(qs.noNumbering) toast("未检测到题号，整篇作为一道题，导入后可再编辑");
+      $("docxModal").classList.remove("hidden");
+    })
+    .catch(function(err){ toast("Word 解析失败："+(err&&err.message?err.message:"未知错误")); });
+}
+function renderDocxPreview(){
+  var box=$("docxList"); box.textContent="";
+  $("docxCount").textContent=docxCandidates.length;
+  docxCandidates.forEach(function(c){
+    var row=document.createElement("label"); row.className="docx-item";
+    var cb=document.createElement("input"); cb.type="checkbox"; cb.checked=c.selected;
+    cb.addEventListener("change",function(){ c.selected=cb.checked; updateDocxSelCount(); });
+    var body=document.createElement("div"); body.className="docx-body";
+    var snip=document.createElement("div"); snip.className="docx-snip";
+    snip.textContent=c.text.length>90?c.text.slice(0,90)+"…":(c.text||"（图片题）");
+    var meta=document.createElement("div"); meta.className="docx-meta";
+    meta.textContent=c.chapter+" · "+c.type+(c.images.length?" · 含图 "+c.images.length+" 张":"")+(c.analysis?" · 已配解析/答案":"");
+    body.appendChild(snip); body.appendChild(meta);
+    row.appendChild(cb); row.appendChild(body);
+    box.appendChild(row);
+  });
+  updateDocxSelCount();
+}
+function updateDocxSelCount(){
+  $("docxSelCount").textContent=docxCandidates.filter(function(c){return c.selected}).length;
+}
+function confirmDocxImport(){
+  var chosen=docxCandidates.filter(function(c){return c.selected});
+  if(!chosen.length){ toast("请至少勾选一道题"); return; }
+  var exist={}; entries.forEach(function(e){ exist[e.question.trim()]=1; });
+  var fresh=chosen.filter(function(c){ return !exist[c.text]; });
+  var skipped=chosen.length-fresh.length;
+  if(!fresh.length){ toast("勾选题目均已存在，未重复导入"); return; }
+  var btn=$("btnDocxImport"); btn.disabled=true; btn.textContent="导入中…";
+  var tasks=fresh.map(function(c){
+    var pp=c.images.length?compressPhoto(dataUrlToBlob(c.images[0])).catch(function(){return ""}):Promise.resolve("");
+    return pp.then(function(photo){
+      return {id:uid(),question:c.text,wrong:"",right:c.analysis||"",reason:"其他",source:c.source||"Word 导入",
+        chapter:c.chapter,type:c.type,autoType:c.auto,mastered:false,createdAt:Date.now(),photo:photo};
+    });
+  });
+  Promise.all(tasks).then(function(items){
+    items.forEach(function(it){ entries.unshift(it); });
+    save(); refreshAll();
+    $("docxModal").classList.add("hidden");
+    switchView("list");
+    toast("已从 Word 导入 "+items.length+" 道错题"+(skipped?"，跳过重复 "+skipped+" 道":""));
+  }).catch(function(){ toast("导入出错，请重试"); })
+    .then(function(){ btn.disabled=false; btn.textContent="导入选中题目"; });
+}
+
+/* SECTION: init & events */
+load();
+refreshChapterSelect();
+refreshAll();
+renderClassify();
+
+document.querySelectorAll(".tab").forEach(function(t){
+  t.addEventListener("click",function(){ switchView(t.dataset.view); });
+});
+$("fQuestion").addEventListener("input",function(){ userTouchedType=false; renderClassify(); });
+$("fChapter").addEventListener("change",function(){ userTouchedType=true; refreshTypeSelect(); });
+$("fType").addEventListener("change",function(){ userTouchedType=true; });
+$("btnSave").addEventListener("click",saveEntry);
+$("btnCancelEdit").addEventListener("click",function(){ resetForm(); toast("已退出编辑"); });
+$("entryList").addEventListener("click",onListClick);
+["fltChapter","fltType","fltStatus"].forEach(function(id){ $(id).addEventListener("change",renderList); });
+$("fltSearch").addEventListener("input",renderList);
+$("btnBulkMode").addEventListener("click",function(){ setBulkMode(!bulkMode); });
+$("btnBulkExit").addEventListener("click",function(){ setBulkMode(false); });
+$("btnBulkAll").addEventListener("click",function(){
+  var list=currentFiltered();
+  var all=list.length>0 && list.every(function(e){return bulkSel[e.id]});
+  list.forEach(function(e){ bulkSel[e.id]=!all; });
+  renderList(); updateBulkUI();
+});
+$("btnBulkDel").addEventListener("click",function(){
+  var btn=this, n=bulkSelectedCount();
+  if(n===0){ toast("请先勾选要删除的错题"); return; }
+  if(btn.dataset.armed){
+    delete btn.dataset.armed;
+    entries=entries.filter(function(e){return !bulkSel[e.id]});
+    bulkSel={};
+    save(); refreshAll(); updateBulkUI();
+    toast("已删除 "+n+" 道错题");
+  }else{
+    btn.dataset.armed="1";
+    btn.textContent="再点一次确认删除 "+n+" 题";
+    setTimeout(function(){ if(btn.isConnected){ delete btn.dataset.armed; btn.textContent="删除选中"; } },3000);
+  }
+});
+$("btnClearSample").addEventListener("click",function(){
+  entries=entries.filter(function(e){return !e.sample});
+  save(); refreshAll(); toast("示例数据已清除");
+});
+$("fileCamera").addEventListener("change",function(){ if(this.files&&this.files[0]) handlePhoto(this.files[0]); this.value=""; });
+$("fileAlbum").addEventListener("change",function(){ if(this.files&&this.files[0]) handlePhoto(this.files[0]); this.value=""; });
+$("btnRemovePhoto").addEventListener("click",function(){ clearPhoto(); toast("照片已移除"); });
+$("cropStage").addEventListener("pointerdown",cropPointerDown);
+$("cropStage").addEventListener("pointermove",cropPointerMove);
+$("cropStage").addEventListener("pointerup",cropPointerUp);
+$("cropStage").addEventListener("pointercancel",cropPointerUp);
+$("btnCropCancel").addEventListener("click",closeCropper);
+$("btnCropFull").addEventListener("click",function(){ var f=cropFile; closeCropper(); if(f) runOcr(f,"3"); });
+$("btnCropConfirm").addEventListener("click",cropConfirm);
+$("btnReveal").addEventListener("click",function(){
+  $("redoAnswer").classList.remove("hidden");
+  $("btnReveal").classList.add("hidden");
+});
+$("btnHideAnalysis").addEventListener("click",function(){
+  $("redoAnswer").classList.add("hidden");
+  $("btnReveal").classList.remove("hidden");
+});
+$("btnRedoRight").addEventListener("click",function(){ redoJudge(true); });
+$("btnRedoWrong").addEventListener("click",function(){ redoJudge(false); });
+$("btnRedoNext").addEventListener("click",redoNext);
+$("btnExport").addEventListener("click",exportData);
+$("btnSyncPull").addEventListener("click",syncPull);
+try{ var savedSync=localStorage.getItem(SYNC_KEY); if(savedSync) $("syncUrl").value=savedSync; }catch(e){}
+function routeImportFile(f){
+  var name=(f.name||"").toLowerCase();
+  if(name.slice(-5)===".docx"){ importDocx(f); }
+  else if(name.slice(-4)===".doc"){ toast("暂不支持旧版 .doc，请另存为 .docx 后再导入"); }
+  else { importData(f); }
+}
+$("fileImport").addEventListener("change",function(){
+  if(this.files&&this.files[0]) routeImportFile(this.files[0]);
+  this.value="";
+});
+$("fileImportAdd").addEventListener("change",function(){
+  if(this.files&&this.files[0]) routeImportFile(this.files[0]);
+  this.value="";
+});
+$("btnDocxCancel").addEventListener("click",function(){ $("docxModal").classList.add("hidden"); });
+$("btnDocxImport").addEventListener("click",confirmDocxImport);
+</script>
+</body>
+</html>
